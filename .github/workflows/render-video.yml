@@ -1,0 +1,147 @@
+name: Render Surabaya 1900 Documentary (9-Worker Parallel Matrix)
+
+on:
+  workflow_dispatch:
+    inputs:
+      student_npm:
+        description: "NPM asli Benny Wira Sanjaya (contoh: 180310230001)"
+        required: false
+        default: "NPM: [ISI NPM ASLI]"
+      quality:
+        description: "HyperFrames render quality (draft | standard | looks | delivery)"
+        required: false
+        default: "standard"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "compositions/**"
+      - "components/**"
+      - "timeline/**"
+      - "audio/master_mix.m4a"
+      - ".github/workflows/render-video.yml"
+
+jobs:
+  render-chapters:
+    name: Render ${{ matrix.chapter }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter:
+          - ch01a_hook_identitas
+          - ch01b_pra1900_ruang
+          - ch02_krisis_air_1903
+          - ch03_kalimas_gemeente
+          - ch04_wabah_tillema
+          - ch05_ketabang_aturan
+          - ch06a_kampongverbetering
+          - ch06b_benturan_budaya
+          - ch07_kesimpulan_kredit
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install FFmpeg & Headless Chrome OS dependencies
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+            ffmpeg libegl1 libgl1 libgl1-mesa-dri libnss3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2t64 fonts-liberation
+
+      - name: Install Node dependencies
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Cache HyperFrames & Puppeteer browsers
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+            ~/.cache/puppeteer
+          key: hf-chrome-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Ensure HyperFrames browser
+        run: npx hyperframes browser ensure
+
+      - name: Lint chapter & build standalone wrapper
+        run: |
+          node scripts/build_chapter_wrapper.mjs "${{ matrix.chapter }}" "${{ github.event.inputs.student_npm || 'NPM: [ISI NPM ASLI]' }}"
+          npx hyperframes lint "out/chapters/${{ matrix.chapter }}"
+
+      - name: Render chapter MP4 (${{ matrix.chapter }})
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          mkdir -p out/clips
+          QUAL="${{ github.event.inputs.quality || 'standard' }}"
+          npx hyperframes render "out/chapters/${{ matrix.chapter }}" \
+            --fps 30 --quality "$QUAL" --no-browser-gpu \
+            -o "out/clips/${{ matrix.chapter }}.mp4"
+          ls -lh "out/clips/${{ matrix.chapter }}.mp4"
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,avg_frame_rate,codec_name -of default=noprint_wrappers=1 "out/clips/${{ matrix.chapter }}.mp4"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip-${{ matrix.chapter }}
+          path: out/clips/${{ matrix.chapter }}.mp4
+          retention-days: 7
+
+  stitch-final:
+    name: Stitch 9 Chapters & Mux Master Audio
+    needs: render-chapters
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: clip-*
+          path: clips
+          merge-multiple: true
+
+      - name: Install FFmpeg
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Concatenate 9 chapters & mux mastered stereo audio (-15.5 LUFS)
+        run: |
+          ls -lh clips/
+          cat > list.txt << 'EOF'
+          file 'clips/ch01a_hook_identitas.mp4'
+          file 'clips/ch01b_pra1900_ruang.mp4'
+          file 'clips/ch02_krisis_air_1903.mp4'
+          file 'clips/ch03_kalimas_gemeente.mp4'
+          file 'clips/ch04_wabah_tillema.mp4'
+          file 'clips/ch05_ketabang_aturan.mp4'
+          file 'clips/ch06a_kampongverbetering.mp4'
+          file 'clips/ch06b_benturan_budaya.mp4'
+          file 'clips/ch07_kesimpulan_kredit.mp4'
+          EOF
+          ffmpeg -y -f concat -safe 0 -i list.txt -i audio/master_mix.m4a \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v libx264 -preset fast -crf 18 -r 30 -pix_fmt yuv420p \
+            -c:a copy -movflags +faststart \
+            FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
+
+      - name: Verify final MP4 streams, loudness & extract QA sheet
+        run: |
+          ls -lh FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
+          ffmpeg -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -n 14
+          ffmpeg -y -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -vf "fps=1/22,scale=480:-1,tile=4x4" -frames:v 1 QA_contact_sheet_16.jpg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FINAL-Video-UAS-Surabaya-1900an
+          path: |
+            FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
+            QA_contact_sheet_16.jpg
+          retention-days: 14

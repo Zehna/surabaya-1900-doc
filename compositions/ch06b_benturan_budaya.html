@@ -1,0 +1,178 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0c141b; }
+    .c6b-layer { position: absolute; inset: 0; overflow: hidden; }
+
+    /* Part A: 1930 Boom (331.509), 68 MCK, Route Peneleh-Plampitan-Undaan (0 - 22.8s local = 278.0 - 300.8s abs) */
+    #c6b-tram-bg {
+      position: absolute; inset: -30px; width: 1980px; height: 1140px;
+      background-image: url("assets/photos/trem_palmenlaan.jpg");
+      background-size: cover; background-position: center;
+      opacity: 0.34; filter: sepia(0.24) brightness(0.65);
+    }
+    #c6b-left-stats {
+      position: absolute; left: 92px; top: 145px; width: 830px; color: #f6efe0;
+    }
+    #c6b-pop-yr { font-family: "IBM Plex Mono", monospace; font-size: 16px; color: #ffe619; font-weight: 700; letter-spacing: 0.14em; }
+    #c6b-pop-num { font-family: "Archivo Black", sans-serif; font-size: 98px; line-height: 1.0; margin-top: 6px; color: #fff; }
+    #c6b-pop-lbl { font-family: "Playfair Display", serif; font-size: 32px; color: #e2d5bc; margin-top: 6px; }
+    #c6b-bars-30 { margin-top: 26px; display: flex; flex-direction: column; gap: 11px; }
+    .b30-row { display: flex; align-items: center; gap: 14px; font-family: "IBM Plex Mono", monospace; font-size: 16px; }
+    .b30-name { width: 160px; color: #eee4cf; }
+    .b30-trk { flex: 1; height: 22px; background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden; }
+    .b30-fil { height: 100%; transform-origin: left center; }
+    .b30-val { width: 120px; text-align: right; color: #ffe619; font-weight: 700; }
+
+    #c6b-mck-chip {
+      margin-top: 32px; display: inline-flex; align-items: center; gap: 20px;
+      padding: 18px 28px; background: #ffe619; color: #171412;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+    }
+    #c6b-mck-chip .mck-n { font-family: "Archivo Black", sans-serif; font-size: 62px; line-height: 1.0; }
+    #c6b-mck-chip .mck-t { font-family: "IBM Plex Mono", monospace; font-size: 17px; font-weight: 700; line-height: 1.25; }
+
+    #c6b-route-card {
+      position: absolute; right: 90px; top: 150px; width: 790px;
+      padding: 28px 30px; background: #f5efe1; color: #171412;
+      border-top: 10px solid #c8302a;
+      box-shadow: 0 28px 60px rgba(0,0,0,0.48);
+    }
+    #c6b-route-card .rk { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 700; color: #c8302a; letter-spacing: 0.14em; }
+    #c6b-route-card .rt { font-family: "Playfair Display", serif; font-size: 36px; font-weight: 900; margin-top: 6px; }
+    #c6b-route-svg { width: 100%; height: 220px; margin-top: 18px; background: #e8dec6; border: 2px solid #c7b898; }
+    #c6b-tram-frame {
+      margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    #c6b-tram-frame img { width: 100%; height: 185px; object-fit: cover; filter: sepia(0.14) contrast(1.06); }
+
+    /* Part B: Match-Cut Blue Museum Wall + Mandatory Correction Stamp "APARAT" (22.7 - 34.5s local) */
+    #c6b-part-b { opacity: 0; }
+    #c6b-wall-center {
+      position: absolute; left: 160px; right: 160px; top: 175px;
+      text-align: center; color: #f6efe0;
+    }
+    #c6b-wall-k { font-family: "IBM Plex Mono", monospace; font-size: 18px; letter-spacing: 0.18em; color: #ffe619; font-weight: 700; }
+    #c6b-wall-t { font-family: "Playfair Display", serif; font-size: 62px; font-weight: 900; line-height: 1.12; margin-top: 14px; }
+    #c6b-pillars {
+      margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px;
+    }
+    .pil-card {
+      padding: 28px 26px; background: rgba(245, 239, 225, 0.96); color: #171412;
+      border-top: 9px solid #3e87a8;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.46);
+    }
+    .pil-card .pc-n { font-family: "IBM Plex Mono", monospace; font-size: 15px; font-weight: 700; color: #3e87a8; }
+    .pil-card .pc-t { font-family: "Archivo Black", sans-serif; font-size: 27px; margin-top: 8px; line-height: 1.15; }
+    #c6b-stamp-aparat {
+      left: 460px; top: 690px; width: 1000px; text-align: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="ch06b_benturan_budaya" data-width="1920" data-height="1080" data-duration="34.5">
+    <!-- Part A: 1930 Census, 68 MCK, Route -->
+    <div id="c6b-part-a" class="clip c6b-layer" data-start="0" data-duration="22.9" data-track-index="1">
+      <div class="stage-wall"></div>
+      <div id="c6b-tram-bg"></div>
+
+      <div id="c6b-left-stats">
+        <div id="c6b-pop-yr">VOLKSTELLING · TAHUN 1930</div>
+        <div id="c6b-pop-num"><span id="c6b-cnt-331">0</span></div>
+        <div id="c6b-pop-lbl">jiwa penduduk Stadsgemeente Soerabaja</div>
+        <div id="c6b-bars-30">
+          <div class="b30-row"><div class="b30-name">Bumiputra</div><div class="b30-trk"><div class="b30-fil" style="width:78.6%;background:#ffe619"></div></div><div class="b30-val">260.537</div></div>
+          <div class="b30-row"><div class="b30-name">Tionghoa</div><div class="b30-trk"><div class="b30-fil" style="width:11.7%;background:#66cfff"></div></div><div class="b30-val">38.928</div></div>
+          <div class="b30-row"><div class="b30-name">Eropa</div><div class="b30-trk"><div class="b30-fil" style="width:8.0%;background:#c8302a"></div></div><div class="b30-val">26.376</div></div>
+          <div class="b30-row"><div class="b30-name">Timur Asing</div><div class="b30-trk"><div class="b30-fil" style="width:1.7%;background:#c5b89e"></div></div><div class="b30-val">5.668</div></div>
+        </div>
+        <div id="c6b-mck-chip">
+          <div class="mck-n"><span id="c6b-cnt-68">0</span></div>
+          <div class="mck-t">UNIT MCK UMUM<br/>DIBANGUN HINGGA 1931</div>
+        </div>
+      </div>
+
+      <div id="c6b-route-card">
+        <div class="rk">KORIDOR KAMPUNG · 1930–1931</div>
+        <div class="rt">Warga Kembali Membuang Sampah ke Got</div>
+        <svg id="c6b-route-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+          <path id="c6b-rline" d="M 90 130 Q 220 45 360 110 T 630 95" fill="none" stroke="#c8302a" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 8"/>
+          <circle cx="90" cy="130" r="14" fill="#171412" stroke="#ffe619" stroke-width="5"/>
+          <text x="90" y="176" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" font-weight="700" fill="#171412">KEMAYORAN</text>
+          <circle cx="270" cy="76" r="14" fill="#c8302a" stroke="#fff" stroke-width="4"/>
+          <text x="270" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" font-weight="700" fill="#8e1e1a">PENELEH</text>
+          <circle cx="450" cy="128" r="14" fill="#c8302a" stroke="#fff" stroke-width="4"/>
+          <text x="450" y="174" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" font-weight="700" fill="#8e1e1a">PLAMPITAN</text>
+          <circle cx="630" cy="95" r="14" fill="#c8302a" stroke="#fff" stroke-width="4"/>
+          <text x="630" y="64" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" font-weight="700" fill="#8e1e1a">UNDAAN</text>
+        </svg>
+        <div id="c6b-tram-frame">
+          <img src="assets/photos/viaduct_pasar_besar_1926.jpg" alt="Viaduk Pasar Besar 1926" />
+          <img src="assets/photos/trem_palmenlaan.jpg" alt="Trem Palmenlaan 1929" />
+        </div>
+      </div>
+
+      <div class="chapter-badge"><span>BAB VI</span><span style="opacity:.5">|</span><span>LONJAKAN 1930–1931</span></div>
+      <div class="source-credit"><strong>Volkstelling 1930</strong><br/>TM-60023433 (PD) · TMnr 10007571</div>
+    </div>
+
+    <!-- Part B: Blue Spotlight Wall & Mandatory Correction Stamp "APARAT" -->
+    <div id="c6b-part-b" class="clip c6b-layer" data-start="22.7" data-duration="11.8" data-track-index="2">
+      <div class="stage-wall"></div>
+      <div class="spotlight-cone"></div>
+
+      <div id="c6b-wall-center">
+        <div id="c6b-wall-k">BUKAN SEMATA SOAL “MALAS”</div>
+        <h2 id="c6b-wall-t">Tiga Lapis <span style="color:#ffe619">Benturan Struktural</span></h2>
+        <div id="c6b-pillars">
+          <div id="c6b-p1" class="pil-card"><div class="pc-n">FAKTOR 01</div><div class="pc-t">Aturan Budaya Kolonial</div></div>
+          <div id="c6b-p2" class="pil-card"><div class="pc-n">FAKTOR 02</div><div class="pc-t">Kebiasaan Hidup Lama</div></div>
+          <div id="c6b-p3" class="pil-card" style="border-top-color:#c8302a;background:#fff4f2"><div class="pc-n" style="color:#c8302a">FAKTOR 03</div><div class="pc-t" style="color:#8e1e1a">Ketidakpercayaan terhadap Aparat</div></div>
+        </div>
+      </div>
+
+      <div id="c6b-stamp-aparat" class="correction-stamp">
+        <div class="st-kicker">★ KOREKSI TEKS LAYAR WAJIB</div>
+        <div class="st-main">KETIDAKPERCAYAAN WARGA TERHADAP APARAT</div>
+        <div class="st-note">Di audio sempat terucap “terhadap rakyat” — maksud historis: aparat kolonial</div>
+      </div>
+
+      <div class="chapter-badge"><span>BAB VI</span><span style="opacity:.5">|</span><span>BENTURAN BUDAYA</span></div>
+    </div>
+
+    <div id="c6b-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
+    <div class="grain-overlay" data-layout-ignore="true"></div>
+    <div class="vignette-overlay" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      const V = window.VoxMuseum;
+      const tl = gsap.timeline({ paused: true });
+
+      // Part A
+      V.plateDrift(tl, "#c6b-tram-bg", 0, 22.8, { s0: 1.0, s1: 1.08 });
+      V.countTo(tl, "#c6b-cnt-331", 150188, 331509, 1.4, 1.6);
+      tl.fromTo("#c6b-bars-30 .b30-fil", { scaleX: 0 }, { scaleX: 1, duration: 0.78, stagger: 0.14, ease: "power3.out" }, 3.4);
+      V.collagePop(tl, "#c6b-mck-chip", 6.8, { y: 24 });
+      V.countTo(tl, "#c6b-cnt-68", 0, 68, 7.1, 1.0);
+      V.collagePop(tl, "#c6b-route-card", 11.4, { y: 34, rot: 0.8 });
+      V.drawStroke(tl, "#c6b-rline", 12.2, 1.2);
+      V.cutSlideOut(tl, "#c6b-part-a", 22.4, -220, 0.32);
+
+      // Part B
+      tl.fromTo("#c6b-part-b", { opacity: 0.28, x: 180 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 22.7);
+      V.collagePop(tl, "#c6b-p1", 25.0, { y: 32 });
+      V.collagePop(tl, "#c6b-p2", 27.2, { y: 32 });
+      V.collagePop(tl, "#c6b-p3", 29.0, { y: 32, scale: 1.08 });
+      V.stampSlap(tl, "#c6b-stamp-aparat", 30.2, -1.6);
+      V.cutSlideOut(tl, "#c6b-part-b", 34.18, -220, 0.32);
+
+      V.mountCaptions(tl, "c6b-cap", [
+        { s: 0.4, e: 11.0, html: "1930: penduduk melonjak ke <span class='cap-em'>331.509 jiwa</span>; 68 unit MCK umum dibangun hingga 1931." },
+        { s: 11.2, e: 22.2, html: "Warga di <span class='cap-red'>Peneleh, Plampitan &amp; Undaan</span> kembali membuang sampah ke got." },
+        { s: 23.0, e: 34.0, html: "Bukan malas — benturan budaya, kebiasaan lama &amp; <span class='cap-red'>ketidakpercayaan terhadap aparat</span>." }
+      ]);
+
+      window.__timelines["ch06b_benturan_budaya"] = tl;
+    })();
+  </script>
+</template>

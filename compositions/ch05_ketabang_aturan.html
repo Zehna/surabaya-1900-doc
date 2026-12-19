@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #141c22; }
+    .c5-layer { position: absolute; inset: 0; overflow: hidden; }
+
+    /* Part A: Ketabang 1917 + Mandatory Correction Stamp (0 - 15.6s local = 196.45 - 212.05s abs) */
+    #c5-map-bg {
+      position: absolute; left: -100px; top: -540px; width: 2120px; height: auto;
+      opacity: 0.42; filter: sepia(0.35) contrast(1.06) brightness(0.75);
+    }
+    #c5-ket-frame { position: absolute; left: 92px; top: 150px; width: 690px; }
+    #c5-ket-right { position: absolute; left: 848px; right: 92px; top: 165px; color: #f6efe0; }
+    #c5-ket-yr { font-family: "IBM Plex Mono", monospace; font-size: 18px; letter-spacing: 0.16em; color: #ffe619; font-weight: 700; }
+    #c5-ket-head { font-family: "Playfair Display", serif; font-size: 58px; font-weight: 900; line-height: 1.08; margin-top: 10px; }
+    #c5-ket-sub { font-family: "EB Garamond", serif; font-size: 31px; color: #e2d5bc; margin-top: 16px; line-height: 1.3; }
+    #c5-stamp-1100 { left: 850px; top: 535px; width: 840px; }
+    #c5-col-1918 {
+      position: absolute; left: 850px; top: 760px; display: inline-block;
+      padding: 12px 24px; background: #c8302a; color: #fff8ea;
+      font-family: "Archivo Black", sans-serif; font-size: 28px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    }
+
+    /* Part B: Vuilnisverordening 1922, Wonokromo/Jagir, Flood B-roll & Peneleh 1924 (15.5 - 39.5s local) */
+    #c5-part-b { opacity: 0; pointer-events: none; }
+    #c5-flood-vid {
+      position: absolute; left: 86px; top: 180px; width: 790px; height: 590px;
+      object-fit: cover; border: 6px solid #f5efe1;
+      box-shadow: 0 26px 56px rgba(0,0,0,0.52);
+      filter: contrast(1.1) sepia(0.14);
+      z-index: 12;
+      opacity: 0;
+    }
+    #c5-vid-label {
+      position: absolute; left: 96px; top: 786px; width: 770px;
+      padding: 10px 18px; background: rgba(18, 20, 22, 0.92); color: #ffe619;
+      font-family: "IBM Plex Mono", monospace; font-size: 15px; font-weight: 700;
+      border-left: 5px solid #c8302a;
+    }
+    #c5-b-right {
+      position: absolute; left: 928px; right: 86px; top: 145px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .ord-card {
+      padding: 20px 26px; background: #f5efe1; color: #171412;
+      border-left: 9px solid #2a5c6b;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.42);
+    }
+    .ord-card .oc-k { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 700; color: #2a5c6b; }
+    .ord-card .oc-t { font-family: "Playfair Display", serif; font-size: 32px; font-weight: 900; margin-top: 4px; }
+    .ord-card .oc-d { font-family: "EB Garamond", serif; font-size: 24px; color: #362f28; margin-top: 6px; line-height: 1.24; }
+    #c5-sluice-mini {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    }
+    .sm-card { background: #f8f3e8; padding: 8px 8px 34px 8px; position: relative; box-shadow: 0 14px 30px rgba(0,0,0,0.4); }
+    .sm-card img { width: 100%; height: 190px; object-fit: cover; filter: sepia(0.14) contrast(1.06); }
+    .sm-card span { position: absolute; left: 10px; bottom: 8px; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; color: #2b2622; }
+  </style>
+
+  <div id="root" data-composition-id="ch05_ketabang_aturan" data-width="1920" data-height="1080" data-duration="39.5">
+    <!-- Part A: Ketabang 1917 + Correction Stamp -->
+    <div id="c5-part-a" class="clip c5-layer" data-start="0" data-duration="15.7" data-track-index="1">
+      <div class="stage-wall"></div>
+      <img id="c5-map-bg" src="assets/maps/soerabaja_1929_crop.jpg" alt="Plattegrond van Soerabaja 1929" />
+      <div class="spotlight-cone"></div>
+
+      <div id="c5-ket-frame" class="museum-frame">
+        <div class="museum-mat">
+          <img src="assets/photos/cropped/kitlv_10960_simpang.jpg" alt="Societeit Simpang kawasan Eropa" />
+        </div>
+        <div class="museum-placard">
+          <div class="pl-kicker">KITLV 10960 · KAWASAN ELIT BARU</div>
+          <div class="pl-title">Kawasan Simpang–Ketabang</div>
+        </div>
+      </div>
+
+      <div id="c5-ket-right">
+        <div id="c5-ket-yr">PENATAAN RUANG KOLONIAL · 1917</div>
+        <h2 id="c5-ket-head">Pembongkaran Kampung<br/>di Kawasan <span style="color:#ffe619">Ketabang</span></h2>
+        <div id="c5-ket-sub">Warga kampung tergusur demi pembangunan distrik hunian elit modern — diikuti gelombang keempat wabah kolera.</div>
+      </div>
+
+      <div id="c5-stamp-1100" class="correction-stamp">
+        <div class="st-kicker">★ KOREKSI DATA LAYAR (LITERATUR SEJARAH)</div>
+        <div class="st-main">1.100 RUMAH KAMPUNG DIBONGKAR</div>
+        <div class="st-note">Terdampak ±5.500 jiwa · Di audio sempat terucap 1.900 rumah (Ketabang, 1917)</div>
+      </div>
+
+      <div id="c5-col-1918">1918 · GELOMBANG KOLERA KE-4</div>
+
+      <div class="chapter-badge"><span>BAB V</span><span style="opacity:.5">|</span><span>KETABANG 1917</span></div>
+      <div class="source-credit"><strong>Plattegrond 1929 (BnF PD)</strong><br/>KITLV 10960 · CC BY 4.0</div>
+    </div>
+
+    <!-- Part B: Vuilnisverordening 1922, Wonokromo & Jagir, Peneleh 1924 -->
+    <div id="c5-part-b" class="c5-layer" style="z-index:10">
+      <div class="stage-paper">
+        <img class="paper-tex" src="assets/textures/wrinkled_paper.jpg" alt="" />
+        <div class="halftone-overlay"></div>
+      </div>
+
+      <div id="c5-vid-label">B-ROLL ARSIP: Banjir Sungai Jawa Timur (Modjokerto) · Pasca-PD II (Wikimedia CC0/PD)</div>
+
+      <div id="c5-b-right">
+        <div id="c5-ord22" class="ord-card">
+          <div class="oc-k">ORDONANSI SAMPAH · 1922</div>
+          <div class="oc-t"><em>Vuilnisverordening</em> 1922</div>
+          <div class="oc-d">Disusul pembangunan pintu air banjir <strong>Wonokromo</strong> dan <strong>Jagir</strong>.</div>
+        </div>
+
+        <div id="c5-sluice-mini">
+          <div id="c5-sm1" class="sm-card">
+            <img src="assets/photos/cropped/kitlv_10940_wonokromo.jpg" alt="Bandjirsluis Wonokromo" />
+            <span>Wonokromo · KITLV 10940</span>
+          </div>
+          <div id="c5-sm2" class="sm-card">
+            <img src="assets/photos/gubeng_1947.jpg" alt="Bendung Gubeng 1947" />
+            <span>Gubeng/Kali Mas · 1947 (CC0)</span>
+          </div>
+        </div>
+
+        <div id="c5-ord24" class="ord-card" style="border-left-color:#c8302a;background:#fff4f2">
+          <div class="oc-k" style="color:#c8302a">PEWARTA SOERABAIA · 9 JANUARI 1924</div>
+          <div class="oc-t">Selokan Jalan Peneleh Meluap</div>
+          <div class="oc-d">Hingga tinja manusia mengapung ke halaman rumah warga. <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6c6257">[Rekonstruksi catatan koran]</span></div>
+        </div>
+      </div>
+
+      <div class="chapter-badge"><span>BAB V</span><span style="opacity:.5">|</span><span>1922–1924</span></div>
+      <div class="source-credit"><strong>KITLV 10940 (CC BY 4.0)</strong><br/>Bestanddeelnr 11128 (CC0)</div>
+    </div>
+
+    <video id="c5-flood-vid" class="clip" src="assets/video/banjir_modjokerto_clip.mp4" data-start="15.5" data-duration="24.0" muted playsinline data-track-index="3"></video>
+    <div id="c5-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
+    <div class="grain-overlay" data-layout-ignore="true"></div>
+    <div class="vignette-overlay" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      const V = window.VoxMuseum;
+      const tl = gsap.timeline({ paused: true });
+
+      // Part A
+      V.plateDrift(tl, "#c5-map-bg", 0, 15.6, { s0: 1.0, s1: 1.12, y0: 0, y1: 60 });
+      V.frameSwing(tl, "#c5-ket-frame", 0.3, -4.2, -1.2);
+      tl.fromTo("#c5-ket-right", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.8);
+      V.stampSlap(tl, "#c5-stamp-1100", 5.6, -2.5);
+      V.collagePop(tl, "#c5-col-1918", 10.6, { y: 24 });
+      V.cutSlideOut(tl, "#c5-part-a", 15.2, -220, 0.32);
+
+      // Part B
+      tl.fromTo("#c5-part-b", { opacity: 0.0, x: 180 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 15.5);
+      tl.fromTo("#c5-flood-vid", { opacity: 0, x: 180 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 15.5);
+      V.collagePop(tl, "#c5-ord22", 16.4, { y: 26 });
+      V.collagePop(tl, "#c5-sm1", 21.0, { y: 24, rot: -1.2 });
+      V.collagePop(tl, "#c5-sm2", 22.8, { y: 24, rot: 1.4 });
+      V.collagePop(tl, "#c5-ord24", 27.6, { y: 32, scale: 1.06 });
+      V.cutSlideOut(tl, "#c5-part-b", 39.18, -220, 0.32);
+      V.cutSlideOut(tl, "#c5-flood-vid", 39.18, -220, 0.32);
+
+      V.mountCaptions(tl, "c5-cap", [
+        { s: 0.4, e: 9.8, html: "1917: <span class='cap-red'>1.100 rumah kampung</span> dibongkar di Ketabang (koreksi dari VO 1.900)." },
+        { s: 9.8, e: 15.1, html: "Setahun kemudian, gelombang keempat wabah kolera melanda pada <span class='cap-red'>1918</span>." },
+        { s: 16.0, e: 26.8, html: "<em>Vuilnisverordening</em> 1922 &amp; pintu air banjir <span class='cap-em'>Wonokromo dan Jagir</span>." },
+        { s: 27.2, e: 39.0, html: "<em>Pewarta Soerabaia</em> (9 Jan 1924): selokan <span class='cap-red'>Jalan Peneleh</span> meluap ke rumah warga." }
+      ]);
+
+      window.__timelines["ch05_ketabang_aturan"] = tl;
+    })();
+  </script>
+</template>

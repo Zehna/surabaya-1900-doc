@@ -1,0 +1,15 @@
+{
+  "name": "surabaya-1900-doc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dokumenter Sejarah Gaya Vox & 3D Museum Cutting-Mat — Krisis Ekologi Kota Surabaya Awal 1900-an (UAS Kebudayaan & Lingkungan, Ilmu Sejarah Universitas Padjadjaran)",
+  "scripts": {
+    "prepare-chapters": "node scripts/prepare_chapters.mjs",
+    "lint:all": "node scripts/lint_all.mjs",
+    "audio": "python3 scripts/build_doc_audio.py"
+  },
+  "dependencies": {
+    "hyperframes": "^0.9.96"
+  }
+}

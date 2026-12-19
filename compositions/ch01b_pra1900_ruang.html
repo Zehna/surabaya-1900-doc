@@ -1,0 +1,261 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #141c22; }
+    .c1b-layer { position: absolute; inset: 0; overflow: hidden; }
+
+    /* Part A: CloudMapReveal 3D Antique Map (0 - 15.5s local = 25.0 - 40.5s abs) */
+    #c1b-map-stage {
+      position: absolute; inset: 0;
+      perspective: 1150px;
+      background: #1c1813;
+      overflow: hidden;
+    }
+    #c1b-map-plane {
+      position: absolute; left: -120px; top: -220px; width: 2160px; height: 1680px;
+      transform-origin: 50% 52%;
+    }
+    #c1b-map-plane img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: sepia(0.28) contrast(1.06) brightness(0.9);
+    }
+    .map-pin {
+      position: absolute;
+      display: flex; align-items: center; gap: 10px;
+      pointer-events: none;
+    }
+    .map-pin .dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #c8302a; border: 4px solid #fff8ea;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.55);
+    }
+    .map-pin .lbl {
+      padding: 6px 14px;
+      background: rgba(20, 17, 14, 0.92);
+      color: #ffe619;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 18px; font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+    }
+    #c1b-cloud-l { position: absolute; left: -240px; top: -80px; width: 1460px; height: 1200px; object-fit: cover; pointer-events: none; }
+    #c1b-cloud-r { position: absolute; right: -240px; top: -60px; width: 1460px; height: 1200px; object-fit: cover; pointer-events: none; }
+
+    /* Elevation + Rainfall Card */
+    #c1b-geo-card {
+      position: absolute; left: 88px; bottom: 132px; width: 650px;
+      padding: 28px 34px;
+      background: rgba(244, 237, 222, 0.96);
+      border-top: 8px solid #2a5c6b;
+      box-shadow: 0 24px 54px rgba(0,0,0,0.46);
+    }
+    #c1b-geo-card .g-kicker { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #2a5c6b; text-transform: uppercase; }
+    #c1b-geo-card .g-stat { font-family: "Archivo Black", sans-serif; font-size: 64px; color: #171412; line-height: 1.0; margin-top: 6px; }
+    #c1b-geo-card .g-sub { font-family: "EB Garamond", serif; font-size: 27px; color: #362f28; margin-top: 8px; line-height: 1.25; }
+    #c1b-rain-strip {
+      margin-top: 16px; display: flex; align-items: center; gap: 8px;
+    }
+    .month-chip {
+      flex: 1; text-align: center; padding: 6px 0;
+      font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 700;
+      background: #d8cdb7; color: #4a4035; border-radius: 3px;
+    }
+    .month-chip.wet { background: #2a5c6b; color: #f6efe0; }
+
+    /* Part B: Wijkenstelsel Two-Panel Compare (15.5 - 31.0s local) */
+    #c1b-part-b { opacity: 0; }
+    #c1b-compare-wrap {
+      position: absolute; left: 82px; right: 82px; top: 130px; bottom: 130px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 38px;
+    }
+    .cmp-panel {
+      position: relative; overflow: hidden;
+      border-radius: 10px;
+      background: #f5efe1;
+      box-shadow: 0 26px 56px rgba(0,0,0,0.34);
+      padding: 28px 30px;
+      display: flex; flex-direction: column;
+    }
+    .cmp-panel.euro { border-top: 10px solid #3e87a8; }
+    .cmp-panel.kamp { border-top: 10px solid #c8302a; }
+    .cmp-tag { font-family: "IBM Plex Mono", monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    .cmp-title { font-family: "Playfair Display", serif; font-size: 40px; font-weight: 900; color: #171412; margin-top: 6px; }
+    .cmp-photo {
+      margin-top: 18px; background: #1d1a16; padding: 8px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.22);
+      display: flex; justify-content: center;
+    }
+    .cmp-photo img { max-width: 100%; max-height: 410px; object-fit: cover; filter: sepia(0.14) contrast(1.06); }
+    .cmp-note { margin-top: 16px; font-family: "EB Garamond", serif; font-size: 26px; color: #2f2822; line-height: 1.28; }
+    .cmp-meta { margin-top: auto; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: #6c6257; }
+    #c1b-wijk-banner {
+      position: absolute; left: 50%; top: 56px; transform: translateX(-50%);
+      font-family: "Archivo Black", sans-serif; font-size: 26px; letter-spacing: 0.06em;
+      padding: 8px 26px; background: #ffe619; color: #171412;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    }
+
+    /* Part C: One River, Five Functions (31.0 - 44.35s local) */
+    #c1b-part-c { opacity: 0; }
+    #c1b-river-photo {
+      position: absolute; left: 86px; top: 180px; width: 650px;
+    }
+    #c1b-func-panel {
+      position: absolute; left: 800px; right: 88px; top: 165px;
+    }
+    #c1b-func-heading {
+      font-family: "Playfair Display", serif; font-size: 54px; font-weight: 900; color: #f6efe0; line-height: 1.08;
+    }
+    #c1b-func-list { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .func-row {
+      display: flex; align-items: center; gap: 22px;
+      padding: 18px 24px;
+      background: rgba(245, 239, 225, 0.96);
+      border-left: 10px solid #c8302a;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.34);
+    }
+    .func-num { font-family: "IBM Plex Mono", monospace; font-size: 28px; font-weight: 700; color: #c8302a; width: 52px; }
+    .func-txt { font-family: "Archivo Black", sans-serif; font-size: 30px; color: #171412; }
+    .func-sub { font-family: "EB Garamond", serif; font-size: 24px; color: #4a4035; margin-left: auto; font-style: italic; }
+  </style>
+
+  <div id="root" data-composition-id="ch01b_pra1900_ruang" data-width="1920" data-height="1080" data-duration="44.35">
+    <!-- Part A: CloudMapReveal + Elevation & Monsoon -->
+    <div id="c1b-part-a" class="clip c1b-layer" data-start="0" data-duration="15.8" data-track-index="1">
+      <div id="c1b-map-stage">
+        <div id="c1b-map-plane">
+          <img src="assets/maps/soerabaja_1880.jpg" alt="Kaart van Soerabaja c.1880" />
+          <div id="c1b-pin-kalimas" class="map-pin" style="left:990px;top:730px"><div class="dot"></div><div class="lbl">KALI MAS</div></div>
+          <div id="c1b-pin-pegirian" class="map-pin" style="left:1120px;top:630px"><div class="dot"></div><div class="lbl">KALI PEGIRIAN</div></div>
+          <div id="c1b-pin-jembatan" class="map-pin" style="left:950px;top:560px"><div class="dot"></div><div class="lbl">JEMBATAN MERAH</div></div>
+        </div>
+        <img id="c1b-cloud-l" src="assets/textures/cloud_left.png" alt="" data-layout-ignore="true" />
+        <img id="c1b-cloud-r" src="assets/textures/cloud_right.png" alt="" data-layout-ignore="true" />
+      </div>
+
+      <div id="c1b-geo-card">
+        <div class="g-kicker">AKAR EKOLOGIS · PRA-1900</div>
+        <div class="g-stat"><span id="c1b-pct">0</span>% <span style="font-size:32px;color:#2a5c6b">Dataran Aluvial</span></div>
+        <div class="g-sub">Ketinggian hanya <strong>3–6 meter dpl</strong> — hujan monsun terpusat November–April.</div>
+        <div id="c1b-rain-strip">
+          <div class="month-chip wet">NOV</div><div class="month-chip wet">DES</div><div class="month-chip wet">JAN</div>
+          <div class="month-chip wet">FEB</div><div class="month-chip wet">MAR</div><div class="month-chip wet">APR</div>
+          <div class="month-chip">MEI</div><div class="month-chip">JUN</div><div class="month-chip">JUL</div>
+          <div class="month-chip">AGU</div><div class="month-chip">SEP</div><div class="month-chip">OKT</div>
+        </div>
+      </div>
+
+      <div class="chapter-badge"><span>BAB I</span><span style="opacity:.5">|</span><span>FONDASI RUANG</span></div>
+      <div class="source-credit"><strong>Kaart Soerabaja c. 1880</strong><br/>Top. Bureau Batavia · Public Domain</div>
+    </div>
+
+    <!-- Part B: Wijkenstelsel Two-Panel Compare -->
+    <div id="c1b-part-b" class="clip c1b-layer" data-start="15.5" data-duration="15.8" data-track-index="2">
+      <div class="stage-paper">
+        <img class="paper-tex" src="assets/textures/old_paper.jpg" alt="" />
+        <div class="halftone-overlay"></div>
+      </div>
+      <div id="c1b-wijk-banner">SEGREGASI RUANG · WIJKENSTELSEL</div>
+
+      <div id="c1b-compare-wrap">
+        <div id="c1b-cmp-euro" class="cmp-panel euro">
+          <div class="cmp-tag" style="color:#3e87a8">KAWASAN TERENCANA · EROPA</div>
+          <div class="cmp-title">Willemskade &amp; Pusat Kota</div>
+          <div class="cmp-photo"><img src="assets/photos/cropped/kitlv_10921_residentiehuis.jpg" alt="Residentiehuis Soerabaja" /></div>
+          <div class="cmp-note">Jalan lebar, saluran drainase batu, pekarangan luas, dan jarak aman dari rawa pasang-surut.</div>
+          <div class="cmp-meta">KITLV 10921 · Residentiehuis Soerabaja (CC BY 4.0)</div>
+        </div>
+
+        <div id="c1b-cmp-kamp" class="cmp-panel kamp">
+          <div class="cmp-tag" style="color:#c8302a">KAMPUNG BERAWAT &amp; PADAT · PRIBUMI</div>
+          <div class="cmp-title">Tepi Kali Mas &amp; Pegirian</div>
+          <div class="cmp-photo"><img src="assets/photos/cropped/kitlv_1407078_kampong_baroe.jpg" alt="Kampong Baroe Soerabaja" /></div>
+          <div class="cmp-note">Tersesak ke lahan rawa rendah di tepi sungai, padat hunian, tanpa jaringan sanitasi modern.</div>
+          <div class="cmp-meta">KITLV 1407078 · Kampong Baroe, Soerabaja (CC BY 4.0)</div>
+        </div>
+      </div>
+
+      <div class="chapter-badge"><span>BAB I</span><span style="opacity:.5">|</span><span>WIJKENSTELSEL</span></div>
+      <div class="source-credit"><strong>Leiden KITLV</strong><br/>10921 &amp; 1407078 · CC BY 4.0</div>
+    </div>
+
+    <!-- Part C: One River, Five Simultaneous Functions -->
+    <div id="c1b-part-c" class="clip c1b-layer" data-start="31.0" data-duration="13.35" data-track-index="3">
+      <div class="stage-cutting-mat"></div>
+      <div class="mat-border-frame"></div>
+      <div class="mat-ruler-label" style="left:76px;top:48px">CM 00 · SUNGAI PEDESAAN DI RUANG KOTA</div>
+
+      <div id="c1b-river-photo" class="polaroid-card">
+        <div class="tape-strip" style="left:-24px;top:-12px;transform:rotate(-26deg)"></div>
+        <div class="tape-strip" style="right:-22px;top:-10px;transform:rotate(22deg)"></div>
+        <img src="assets/photos/jembatan_merah.jpg" alt="De Roode Brug Soerabaja" />
+        <div class="polaroid-caption"><span>De Roode Brug · Kali Mas</span><span>TMnr 60041854 · 1900–1920</span></div>
+      </div>
+
+      <div id="c1b-func-panel">
+        <div id="c1b-func-heading">Satu Sungai,<br/><span id="c1b-hl-lima" class="hl-sweep">Lima Fungsi</span> Sekaligus</div>
+        <div id="c1b-func-list">
+          <div id="c1b-f1" class="func-row"><div class="func-num">01</div><div class="func-txt">Mandi</div><div class="func-sub">Kebersihan tubuh harian</div></div>
+          <div id="c1b-f2" class="func-row"><div class="func-num">02</div><div class="func-txt">Mencuci</div><div class="func-sub">Pakaian &amp; perabot dapur</div></div>
+          <div id="c1b-f3" class="func-row"><div class="func-num">03</div><div class="func-txt">Air Minum</div><div class="func-sub">Sumber konsumsi langsung</div></div>
+          <div id="c1b-f4" class="func-row"><div class="func-num">04</div><div class="func-txt">Buang Air Besar</div><div class="func-sub">Tanpa kakus tertutup</div></div>
+          <div id="c1b-f5" class="func-row" style="border-left-color:#ffe619;background:#171412;color:#f6efe0"><div class="func-num" style="color:#ffe619">05</div><div class="func-txt" style="color:#ffe619">Membuang Sampah</div><div class="func-sub" style="color:#e5d8bd">Limbah padat rumah tangga</div></div>
+        </div>
+      </div>
+
+      <div class="chapter-badge"><span>BAB I</span><span style="opacity:.5">|</span><span>KEBIASAAN SUNGAI</span></div>
+      <div class="source-credit"><strong>TMnr 60041854</strong><br/>Wereldmuseum · CC BY-SA 3.0</div>
+    </div>
+
+    <div id="c1b-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
+    <div class="grain-overlay" data-layout-ignore="true"></div>
+    <div class="vignette-overlay" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      const V = window.VoxMuseum;
+      const tl = gsap.timeline({ paused: true });
+
+      // Part A: CloudMapReveal (0 - 15.5s)
+      V.cloudReveal(tl, "#c1b-map-plane", "#c1b-cloud-l", "#c1b-cloud-r", 0.0, 1.55);
+      tl.fromTo("#c1b-map-plane", { rotationX: 28, y: 120, scale: 1.05 }, { rotationX: 16, y: -60, scale: 1.18, duration: 15.2, ease: "none" }, 0.0);
+      V.collagePop(tl, "#c1b-pin-kalimas", 2.4, { y: -24 });
+      V.collagePop(tl, "#c1b-pin-pegirian", 4.0, { y: -24 });
+      V.collagePop(tl, "#c1b-pin-jembatan", 5.5, { y: -24 });
+      V.collagePop(tl, "#c1b-geo-card", 4.8, { y: 48, rot: -1 });
+      V.countTo(tl, "#c1b-pct", 0, 80, 5.2, 1.35);
+      tl.fromTo("#c1b-rain-strip .month-chip.wet", { scaleY: 0.2, opacity: 0.3, transformOrigin: "bottom" }, { scaleY: 1, opacity: 1, duration: 0.35, stagger: 0.14, ease: "back.out(1.4)" }, 10.6);
+      V.cutSlideOut(tl, "#c1b-part-a", 15.2, -220, 0.32);
+
+      // Part B: Two-panel compare (15.5 - 31.0s)
+      tl.fromTo("#c1b-part-b", { opacity: 0.3, x: 160 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 15.5);
+      V.collagePop(tl, "#c1b-wijk-banner", 16.0, { y: -20 });
+      V.collagePop(tl, "#c1b-cmp-euro", 17.5, { y: 44, rot: -0.6 });
+      V.collagePop(tl, "#c1b-cmp-kamp", 21.8, { y: 44, rot: 0.7 });
+      V.plateDrift(tl, "#c1b-cmp-euro .cmp-photo img", 18.0, 12.0, { s0: 1.0, s1: 1.07 });
+      V.plateDrift(tl, "#c1b-cmp-kamp .cmp-photo img", 22.0, 8.5, { s0: 1.0, s1: 1.07 });
+      V.cutSlideOut(tl, "#c1b-part-b", 30.7, -220, 0.32);
+
+      // Part C: One River, Five Functions (31.0 - 44.35s)
+      tl.fromTo("#c1b-part-c", { opacity: 0.3, x: 160 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 31.0);
+      V.collagePop(tl, "#c1b-river-photo", 31.3, { y: -40, rot: -3.2 });
+      V.hlSweep(tl, "#c1b-hl-lima", 32.0, 0.55);
+      V.collagePop(tl, "#c1b-f1", 34.4, { y: 24 });
+      V.collagePop(tl, "#c1b-f2", 36.2, { y: 24 });
+      V.collagePop(tl, "#c1b-f3", 38.0, { y: 24 });
+      V.collagePop(tl, "#c1b-f4", 39.8, { y: 24 });
+      V.collagePop(tl, "#c1b-f5", 41.4, { y: 24, scale: 1.08 });
+      V.cutSlideOut(tl, "#c1b-part-c", 44.03, -220, 0.32);
+
+      V.mountCaptions(tl, "c1b-cap", [
+        { s: 0.5, e: 5.5, html: "Akar krisis ini sudah terbentuk sejak sebelum tahun 1900." },
+        { s: 5.5, e: 14.8, html: "<span class='cap-em'>80% wilayah Surabaya</span> dataran aluvial 3–6 m dpl; hujan terpusat Nov–Apr." },
+        { s: 16.0, e: 23.0, html: "Sistem segregasi kolonial <span class='cap-em'>Wijkenstelsel</span> menempatkan warga Eropa di kawasan terencana…" },
+        { s: 23.0, e: 30.6, html: "…sedangkan penduduk pribumi terdesak ke <span class='cap-red'>kampung berawa</span> tepi Pegirian &amp; Kali Mas." },
+        { s: 31.5, e: 43.8, html: "Satu sungai dipakai sekaligus untuk mandi, mencuci, air minum, BAB, dan <span class='cap-red'>buang sampah</span>." }
+      ]);
+
+      window.__timelines["ch01b_pra1900_ruang"] = tl;
+    })();
+  </script>
+</template>

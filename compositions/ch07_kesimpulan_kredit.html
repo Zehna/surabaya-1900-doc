@@ -1,0 +1,174 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0c141b; }
+    .c7-layer { position: absolute; inset: 0; overflow: hidden; }
+
+    /* Part A: Two Conclusions + Compact 1900-1931 Timeline (0 - 31.8s local = 312.5 - 344.3s abs) */
+    #c7-bg {
+      position: absolute; inset: -30px; width: 1980px; height: 1140px;
+      object-fit: cover; opacity: 0.24; filter: grayscale(0.85) contrast(1.08);
+    }
+    #c7-head {
+      position: absolute; left: 96px; right: 96px; top: 112px;
+      text-align: center;
+      font-family: "Playfair Display", serif; font-size: 56px; font-weight: 900; color: #f6efe0;
+    }
+    #c7-conclusions {
+      position: absolute; left: 96px; right: 96px; top: 215px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    }
+    .con-card {
+      padding: 40px 44px; background: #f5efe1; color: #171412;
+      border-top: 12px solid #c8302a;
+      box-shadow: 0 30px 64px rgba(0,0,0,0.5);
+    }
+    .con-card.c2 { border-top-color: #2a5c6b; }
+    .con-card .ck { font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 700; color: #c8302a; letter-spacing: 0.14em; }
+    .con-card.c2 .ck { color: #2a5c6b; }
+    .con-card .ct { font-family: "Playfair Display", serif; font-size: 38px; font-weight: 900; line-height: 1.15; margin-top: 10px; }
+    .con-card .cb { font-family: "EB Garamond", serif; font-size: 29px; color: #2e2721; margin-top: 16px; line-height: 1.32; }
+
+    /* Compact Vector Timeline 03 */
+    #c7-tl-bar {
+      position: absolute; left: 96px; right: 96px; bottom: 138px;
+      padding: 24px 32px; background: rgba(18, 22, 26, 0.92);
+      border-top: 4px solid #ffe619;
+      box-shadow: 0 20px 46px rgba(0,0,0,0.48);
+    }
+    #c7-tl-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: #ffe619; letter-spacing: 0.14em; margin-bottom: 16px; }
+    #c7-tl-line { position: relative; height: 4px; background: rgba(246,239,224,0.3); margin: 0 24px 16px; }
+    #c7-tl-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #ffe619; transform-origin: left center; }
+    #c7-tl-pts { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: #f1e9d6; text-align: center; }
+    .tl-pt strong { display: block; color: #ffe619; font-size: 18px; margin-bottom: 4px; }
+
+    /* Part B: Clean Academic Credits End Card (31.6 - 39.5s local) */
+    #c7-part-b { opacity: 0; }
+    #c7-credit-wrap {
+      position: absolute; left: 160px; right: 160px; top: 130px; bottom: 120px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: #f6efe0;
+    }
+    #c7-cr-k { font-family: "IBM Plex Mono", monospace; font-size: 17px; letter-spacing: 0.18em; color: #ffe619; font-weight: 700; }
+    #c7-cr-title { font-family: "Playfair Display", serif; font-size: 56px; font-weight: 900; margin-top: 12px; line-height: 1.1; }
+    #c7-cr-author {
+      margin-top: 26px; font-family: "Archivo Black", sans-serif; font-size: 36px; color: #ffffff;
+    }
+    #c7-cr-npm {
+      margin-top: 10px; font-family: "IBM Plex Mono", monospace; font-size: 24px;
+      color: #171412; background: #ffe619; padding: 8px 22px; font-weight: 700;
+    }
+    #c7-cr-grid {
+      margin-top: 40px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 26px; text-align: left;
+      padding: 28px 36px; background: rgba(255,255,255,0.06);
+      border-top: 3px solid rgba(255,230,25,0.6);
+      font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.55; color: #dfd4be;
+    }
+    #c7-cr-grid strong { color: #ffe619; }
+    #c7-thanks { margin-top: 30px; font-family: "EB Garamond", serif; font-size: 34px; font-style: italic; color: #f6efe0; }
+  </style>
+
+  <div id="root" data-composition-id="ch07_kesimpulan_kredit" data-width="1920" data-height="1080" data-duration="39.5">
+    <!-- Part A: Kesimpulan 1 & 2 + Timeline -->
+    <div id="c7-part-a" class="clip c7-layer" data-start="0" data-duration="31.9" data-track-index="1">
+      <div class="stage-wall"></div>
+      <img id="c7-bg" src="assets/photos/cropped/kitlv_10937_goebengsluis.jpg" alt="Goebengsluis Soerabaja" />
+      <div class="spotlight-cone"></div>
+
+      <h2 id="c7-head">Dua Kesimpulan Utama</h2>
+      <div id="c7-conclusions">
+        <div id="c7-c1" class="con-card">
+          <div class="ck">KESIMPULAN 01</div>
+          <div class="ct">Bukan Semata Bencana Alam</div>
+          <div class="cb">Banjir &amp; kolera adalah cermin <span id="c7-hl1" class="hl-sweep">relasi negatif</span> antara budaya sanitasi, segregasi ruang kolonial, dan tata kelola kota yang timpang.</div>
+        </div>
+
+        <div id="c7-c2" class="con-card c2">
+          <div class="ck">KESIMPULAN 02</div>
+          <div class="ct">Beton &amp; Denda Tak Pernah Cukup</div>
+          <div class="cb">Infrastruktur membutuhkan <span id="c7-hl2" class="hl-sweep">keadilan akses layanan dasar</span> serta perubahan budaya yang partisipatif bersama warga.</div>
+        </div>
+      </div>
+
+      <div id="c7-tl-bar">
+        <div id="c7-tl-label">LINIMASA KRISIS &amp; KEBIJAKAN (1900–1931)</div>
+        <div id="c7-tl-line"><div id="c7-tl-fill"></div></div>
+        <div id="c7-tl-pts">
+          <div class="tl-pt"><strong>1900–02</strong>Kolera<br/>2.600 kasus</div>
+          <div class="tl-pt"><strong>1903</strong>Air Kasri<br/>150:50:5 L</div>
+          <div class="tl-pt"><strong>1906</strong>Gemeente<br/>150.188 jiwa</div>
+          <div class="tl-pt"><strong>1910</strong>Pes<br/>57/1.000</div>
+          <div class="tl-pt"><strong>1916</strong>Dinas<br/>Kebersihan</div>
+          <div class="tl-pt"><strong>1917</strong>Ketabang<br/>1.100 rumah</div>
+          <div class="tl-pt"><strong>1922</strong>Aturan<br/>Sampah</div>
+          <div class="tl-pt"><strong>1925</strong>Kampong-<br/>verbetering</div>
+          <div class="tl-pt"><strong>1930–31</strong>331.509 jiwa<br/>68 MCK</div>
+        </div>
+      </div>
+
+      <div class="chapter-badge"><span>PENUTUP</span><span style="opacity:.5">|</span><span>KESIMPULAN</span></div>
+    </div>
+
+    <!-- Part B: Credits End Card -->
+    <div id="c7-part-b" class="clip c7-layer" data-start="31.6" data-duration="7.9" data-track-index="2">
+      <div class="stage-wall"></div>
+      <div class="spotlight-cone"></div>
+      <div id="c7-credit-wrap">
+        <div id="c7-cr-k">TERIMA KASIH · UAS KEBUDAYAAN &amp; LINGKUNGAN 2026/2027</div>
+        <h2 id="c7-cr-title">Jejak Krisis Ekologi Kota Surabaya (1900–1931)</h2>
+        <div id="c7-cr-author">Benny Wira Sanjaya</div>
+        <div id="c7-cr-npm"><span data-var-text="student_npm">NPM: [ISI NPM ASLI]</span> · Ilmu Sejarah, Universitas Padjadjaran</div>
+        <div id="c7-cr-grid">
+          <div>
+            <strong>Arsip Foto &amp; Peta:</strong><br/>
+            • Leiden University Libraries KITLV (CC BY 4.0)<br/>
+            • Wereldmuseum / Tropenmuseum (CC BY-SA 3.0)<br/>
+            • Nationaal Archief &amp; BnF / Wikimedia Commons (PD / CC0)<br/>
+            • B-roll Banjir Modjokerto · Pasca-PD II (Wikimedia)
+          </div>
+          <div>
+            <strong>Rujukan Utama &amp; Audio:</strong><br/>
+            • <em>De Locomotief</em>, <em>Bintang Soerabaja</em>, <em>Pewarta Soerabaia</em><br/>
+            • H.F. Tillema (1916), F. Colombijn, von Faber (1936)<br/>
+            • Sarkawi B. Husain dkk. (2023) · Pramoedya A. Toer<br/>
+            • SFX Foley: Freesound (CC0) · Skor: Archival Procedural
+          </div>
+        </div>
+        <div id="c7-thanks">Terima kasih telah menyaksikan video ini.</div>
+      </div>
+    </div>
+
+    <div id="c7-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
+    <div class="grain-overlay" data-layout-ignore="true"></div>
+    <div class="vignette-overlay" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      const V = window.VoxMuseum;
+      const tl = gsap.timeline({ paused: true });
+
+      V.plateDrift(tl, "#c7-bg", 0, 31.8, { s0: 1.0, s1: 1.07 });
+      tl.fromTo("#c7-head", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.3);
+      V.collagePop(tl, "#c7-c1", 6.2, { y: 40, rot: -0.9 });
+      V.hlSweep(tl, "#c7-hl1", 12.6, 0.65);
+      V.collagePop(tl, "#c7-c2", 20.6, { y: 40, rot: 0.9 });
+      V.hlSweep(tl, "#c7-hl2", 25.4, 0.65);
+      V.collagePop(tl, "#c7-tl-bar", 1.8, { y: 30 });
+      tl.fromTo("#c7-tl-fill", { scaleX: 0 }, { scaleX: 1, duration: 22.0, ease: "none" }, 3.0);
+      V.cutSlideOut(tl, "#c7-part-a", 31.3, -180, 0.32);
+
+      // End card holds smoothly past VO end (35.78s local -> 39.5s)
+      tl.fromTo("#c7-part-b", { opacity: 0.1 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 31.6);
+      tl.fromTo("#c7-credit-wrap", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 31.8);
+      tl.to("#c7-credit-wrap", { opacity: 0, duration: 1.2, ease: "power2.in" }, 38.2);
+
+      V.mountCaptions(tl, "c7-cap", [
+        { s: 0.4, e: 20.4, html: "Pertama: banjir &amp; kolera bukan semata bencana alam — melainkan <span class='cap-em'>tata kelola timpang</span>." },
+        { s: 20.8, e: 31.4, html: "Kedua: beton &amp; denda tak cukup tanpa <span class='cap-em'>akses layanan dasar</span> &amp; partisipasi warga." }
+      ]);
+
+      window.__timelines["ch07_kesimpulan_kredit"] = tl;
+    })();
+  </script>
+</template>

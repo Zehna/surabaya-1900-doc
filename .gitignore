@@ -1,0 +1,11 @@
+node_modules/
+out/
+.hyperframes/
+*.tmp*.wav
+audio/master_mix_pre.wav
+assets/archive_contact_sheet.jpg
+assets/cropped_check_sheet.jpg
+assets/kalimas_cutout_check.jpg
+assets/video/previews/
+*.log
+.DS_Store

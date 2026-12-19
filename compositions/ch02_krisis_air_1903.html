@@ -1,0 +1,240 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #13382a; }
+    .c2-layer { position: absolute; inset: 0; overflow: hidden; }
+
+    /* Part A: 1900-1902 Cholera & De Locomotief (0 - 24.85s local = 69.35 - 94.2s abs) */
+    #c2-clip-card {
+      position: absolute; left: 90px; top: 148px; width: 880px;
+      padding: 40px 46px 46px;
+      background: #f2ead8;
+      border-top: 8px solid #171412;
+      box-shadow: 0 30px 66px rgba(0, 0, 0, 0.5);
+    }
+    .news-mast {
+      text-align: center;
+      border-bottom: 3px double #171412;
+      padding-bottom: 12px;
+      font-family: "Playfair Display", serif;
+      font-size: 46px; font-weight: 900; letter-spacing: 0.04em;
+      color: #171412;
+    }
+    .news-sub {
+      text-align: center; margin-top: 6px;
+      font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: 0.14em;
+      color: #5c5247; text-transform: uppercase;
+    }
+    .news-body {
+      margin-top: 26px;
+      font-family: "EB Garamond", serif; font-size: 32px; line-height: 1.38; color: #1d1814;
+    }
+    .news-flag {
+      display: inline-block; margin-top: 24px;
+      padding: 6px 12px;
+      font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700;
+      background: #e5d8bd; color: #4f4439; border: 1px solid #b5a486;
+    }
+    #c2-year-block {
+      position: absolute; left: 1050px; top: 148px; right: 92px;
+    }
+    #c2-years {
+      font-family: "Archivo Black", sans-serif; font-size: 86px; color: #f8f2e4; line-height: 1.0;
+    }
+    #c2-year-bar { height: 10px; width: 420px; background: #c8302a; margin: 14px 0 24px; }
+    #c2-case-box {
+      padding: 20px 28px;
+      background: #ffe619; color: #171412;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.4);
+      display: inline-block;
+    }
+    #c2-case-num { font-family: "Archivo Black", sans-serif; font-size: 72px; line-height: 1.0; }
+    #c2-case-lbl { font-family: "IBM Plex Mono", monospace; font-size: 18px; font-weight: 700; margin-top: 4px; }
+    #c2-rs-polaroid {
+      position: absolute; left: 1060px; top: 515px; width: 610px;
+    }
+    #c2-places {
+      position: absolute; left: 96px; bottom: 132px;
+      display: flex; gap: 18px;
+    }
+    .loc-chip {
+      padding: 10px 20px; background: #c8302a; color: #fff8ea;
+      font-family: "IBM Plex Mono", monospace; font-size: 20px; font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.38);
+    }
+
+    /* Part B: Mata Air Kasri 1903 Bar Chart (24.85 - 48.10s local) */
+    #c2-part-b { opacity: 0; }
+    #c2-chart-title {
+      position: absolute; left: 92px; top: 122px; width: 980px;
+      font-family: "Playfair Display", serif; font-size: 52px; font-weight: 900; color: #f7f1e3; line-height: 1.1;
+    }
+    #c2-chart-sub {
+      position: absolute; left: 94px; top: 246px;
+      font-family: "IBM Plex Mono", monospace; font-size: 19px; color: #d6e4da;
+    }
+    #c2-bars {
+      position: absolute; left: 100px; top: 325px; width: 960px; height: 530px;
+      display: flex; align-items: flex-end; justify-content: space-around;
+      border-bottom: 4px solid rgba(245, 239, 225, 0.8);
+      padding-bottom: 0;
+    }
+    .bar-col { width: 230px; display: flex; flex-direction: column; align-items: center; }
+    .bar-val {
+      font-family: "Archivo Black", sans-serif; font-size: 54px; color: #f8f2e4; margin-bottom: 12px;
+    }
+    .bar-fill {
+      width: 170px; transform-origin: bottom center;
+      border-radius: 6px 6px 0 0;
+      box-shadow: 0 -6px 26px rgba(0,0,0,0.28);
+    }
+    .bar-lbl {
+      position: absolute; top: 548px; width: 230px; text-align: center;
+      font-family: "IBM Plex Mono", monospace; font-size: 19px; font-weight: 700; color: #f6efe0; line-height: 1.25;
+    }
+    #c2-gubeng-card {
+      position: absolute; right: 86px; top: 185px; width: 690px;
+    }
+    #c2-vankol-note {
+      position: absolute; right: 88px; bottom: 145px; width: 690px;
+      padding: 20px 26px; background: rgba(245, 239, 225, 0.96);
+      border-left: 8px solid #ffe619;
+      font-family: "EB Garamond", serif; font-size: 27px; color: #171412; line-height: 1.25;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.38);
+    }
+  </style>
+
+  <div id="root" data-composition-id="ch02_krisis_air_1903" data-width="1920" data-height="1080" data-duration="48.1">
+    <!-- Part A: Wabah Kolera 1900-1902 -->
+    <div id="c2-part-a" class="clip c2-layer" data-start="0" data-duration="25.1" data-track-index="1">
+      <div class="stage-cutting-mat"></div>
+      <div class="mat-border-frame"></div>
+      <div class="mat-ruler-label" style="left:76px;top:48px">ARSIP BUKTI · DE LOCOMOTIEF · 1901</div>
+
+      <div id="c2-clip-card" class="torn-card">
+        <div class="news-mast">De Locomotief</div>
+        <div class="news-sub">Samarangsch Handels- en Advertentieblad · Mei–Juli 1901</div>
+        <div class="news-body">
+          “Sekitar <span id="c2-hl-kasus" class="hl-sweep">2.600 orang</span> terjangkit wabah kolera dalam dua bulan — bermula dari para <span id="c2-hl-kuli" class="hl-sweep">kuli kontrak</span> di kawasan Kebalen dan Krambangan.”
+        </div>
+        <div class="news-flag">REKONSTRUKSI TIPOGRAFI DARI CATATAN ARSIP</div>
+      </div>
+
+      <div id="c2-year-block">
+        <div id="c2-years">1900–1902</div>
+        <div id="c2-year-bar"></div>
+        <div id="c2-case-box">
+          <div id="c2-case-num">±<span id="c2-cnt-2600">0</span></div>
+          <div id="c2-case-lbl">KASUS KOLERA · MEI–JULI 1901</div>
+        </div>
+      </div>
+
+      <div id="c2-rs-polaroid" class="polaroid-card">
+        <div class="tape-strip" style="left:30px;top:-14px;transform:rotate(-8deg)"></div>
+        <div class="tape-strip" style="right:30px;top:-14px;transform:rotate(10deg)"></div>
+        <img src="assets/photos/rs_simpangweg.jpg" alt="Rumah Sakit Militer Simpangweg" />
+        <div class="polaroid-caption"><span>RS Militer Simpangweg</span><span>TMnr 60007549 · 1885–1900</span></div>
+      </div>
+
+      <div id="c2-places">
+        <div id="c2-loc1" class="loc-chip">KEBALEN</div>
+        <div id="c2-loc2" class="loc-chip">KRAMBANGAN</div>
+      </div>
+
+      <div class="chapter-badge"><span>BAB II</span><span style="opacity:.5">|</span><span>WABAH 1900–1902</span></div>
+      <div class="source-credit"><strong>De Locomotief (1901) &amp; TMnr 60007549</strong><br/>Wereldmuseum · CC BY-SA 3.0</div>
+    </div>
+
+    <!-- Part B: Mata Air Kasri 1903 & Inequality Infographic -->
+    <div id="c2-part-b" class="clip c2-layer" data-start="24.85" data-duration="23.25" data-track-index="2">
+      <div class="stage-cutting-mat"></div>
+      <div class="mat-border-frame"></div>
+      <div class="mat-ruler-label" style="left:76px;top:48px">INFOGRAFIS VEKTOR 02 · KETIMPANGAN AIR BERSIH 1903</div>
+
+      <div id="c2-chart-title">Alokasi Air Bersih<br/><span style="color:#ffe619">Mata Air Kasri · Nov 1903</span></div>
+      <div id="c2-chart-sub">Liter per jiwa per hari — Kritik H. van Kol di Parlemen Belanda</div>
+
+      <div id="c2-bars">
+        <div class="bar-col" style="position:relative">
+          <div class="bar-val"><span id="c2-v1">0</span> L</div>
+          <div id="c2-bar1" class="bar-fill" style="height:410px;background:#66cfff"></div>
+          <div class="bar-lbl">WARGA<br/>EROPA</div>
+        </div>
+        <div class="bar-col" style="position:relative">
+          <div class="bar-val"><span id="c2-v2">0</span> L</div>
+          <div id="c2-bar2" class="bar-fill" style="height:137px;background:#ffe619"></div>
+          <div class="bar-lbl">PRIBUMI<br/>KOTA</div>
+        </div>
+        <div class="bar-col" style="position:relative">
+          <div class="bar-val" style="color:#ff8a84"><span id="c2-v3">0</span> L</div>
+          <div id="c2-bar3" class="bar-fill" style="height:22px;background:#c8302a"></div>
+          <div class="bar-lbl" style="color:#ffb3af">WARGA DESA<br/>MATA AIR</div>
+        </div>
+      </div>
+
+      <div id="c2-gubeng-card" class="museum-frame">
+        <div class="museum-mat">
+          <img src="assets/photos/sluice_gubeng.jpg" alt="Pintu Air Gubeng Surabaya" />
+        </div>
+        <div class="museum-placard">
+          <div class="pl-kicker">INFRASTRUKTUR AIR · ARSIP POS</div>
+          <div class="pl-title">Sluice Gubeng, Soerabaja</div>
+          <div class="pl-meta">KITLV 1404612 · 1906–1930 · Public Domain</div>
+        </div>
+      </div>
+
+      <div id="c2-vankol-note">
+        <strong>30× lebih besar:</strong> warga Eropa menerima 150 L/hari, sementara warga desa sekitar sumber air Kasri hanya tersisa <strong>5 L/hari</strong>.
+      </div>
+
+      <div class="chapter-badge"><span>BAB II</span><span style="opacity:.5">|</span><span>MATA AIR KASRI 1903</span></div>
+      <div class="source-credit"><strong>Kritik H. van Kol (1903) &amp; KITLV 1404612</strong><br/>Public Domain</div>
+    </div>
+
+    <div id="c2-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
+    <div class="grain-overlay" data-layout-ignore="true"></div>
+    <div class="vignette-overlay" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      const V = window.VoxMuseum;
+      const tl = gsap.timeline({ paused: true });
+
+      // Part A
+      V.collagePop(tl, "#c2-clip-card", 0.35, { y: 40, rot: -1.4 });
+      tl.fromTo("#c2-years", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }, 2.2);
+      V.redBarReveal(tl, "#c2-year-bar", 2.75, 0.45);
+      V.collagePop(tl, "#c2-rs-polaroid", 6.2, { y: 36, rot: 2.2 });
+      V.hlSweep(tl, "#c2-hl-kasus", 14.5, 0.52);
+      V.collagePop(tl, "#c2-case-box", 15.0, { y: 24, rot: -1.2 });
+      V.countTo(tl, "#c2-cnt-2600", 0, 2600, 15.1, 1.4);
+      V.hlSweep(tl, "#c2-hl-kuli", 19.2, 0.52);
+      V.collagePop(tl, "#c2-loc1", 20.6, { y: 22 });
+      V.collagePop(tl, "#c2-loc2", 21.8, { y: 22 });
+      V.cutSlideOut(tl, "#c2-part-a", 24.55, -220, 0.32);
+
+      // Part B
+      tl.fromTo("#c2-part-b", { opacity: 0.25, x: 180 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 24.85);
+      tl.fromTo("#c2-chart-title", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 25.1);
+      tl.fromTo("#c2-chart-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 25.6);
+      V.frameSwing(tl, "#c2-gubeng-card", 27.0, 4.5, 1.2);
+      tl.fromTo("#c2-bar1", { scaleY: 0 }, { scaleY: 1, duration: 0.9, ease: "power3.out" }, 34.5);
+      V.countTo(tl, "#c2-v1", 0, 150, 34.5, 0.95);
+      tl.fromTo("#c2-bar2", { scaleY: 0 }, { scaleY: 1, duration: 0.85, ease: "power3.out" }, 38.0);
+      V.countTo(tl, "#c2-v2", 0, 50, 38.0, 0.85);
+      tl.fromTo("#c2-bar3", { scaleY: 0 }, { scaleY: 1, duration: 0.65, ease: "power3.out" }, 41.2);
+      V.countTo(tl, "#c2-v3", 0, 5, 41.2, 0.65);
+      V.collagePop(tl, "#c2-vankol-note", 43.2, { y: 26 });
+      V.cutSlideOut(tl, "#c2-part-b", 47.78, -220, 0.32);
+
+      V.mountCaptions(tl, "c2-cap", [
+        { s: 0.5, e: 11.8, html: "Gelombang pertama wabah kolera menghantam <span class='cap-em'>1900–1901</span>, kembali pada <span class='cap-em'>1902</span>." },
+        { s: 12.2, e: 24.4, html: "Mei–Juli 1901, <em>De Locomotief</em> mencatat <span class='cap-red'>2.600 kasus</span> — bermula di Kebalen &amp; Krambangan." },
+        { s: 25.2, e: 34.0, html: "Proyek air bersih <span class='cap-em'>Mata Air Kasri (Nov 1903)</span> justru memicu ketimpangan tajam." },
+        { s: 34.2, e: 47.5, html: "Kritik H. van Kol: Eropa <span class='cap-em'>150 L</span> · Pribumi kota <span class='cap-em'>50 L</span> · Desa mata air <span class='cap-red'>5 L/hari</span>." }
+      ]);
+
+      window.__timelines["ch02_krisis_air_1903"] = tl;
+    })();
+  </script>
+</template>

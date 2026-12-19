@@ -1,0 +1,23 @@
+{
+  "title": "Jejak Krisis Ekologi Kota: Hubungan Tata Kelola Sampah, Banjir, dan Wabah Kolera di Surabaya Awal 1900-an",
+  "author": "Benny Wira Sanjaya",
+  "program": "Ilmu Sejarah, Universitas Padjadjaran",
+  "npm": "240110XXXXXX",
+  "npmNote": "GANTI dengan NPM asli Benny Wira Sanjaya sebelum render final (belum terucap di VO)",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voDuration": 348.276,
+  "totalDuration": 352.0,
+  "chapters": [
+    { "id": "ch01a_hook_identitas",     "start": 0.00,   "end": 25.00,  "duration": 25.00, "frames": 750,  "label": "Prolog & Identitas" },
+    { "id": "ch01b_pra1900_ruang",      "start": 25.00,  "end": 69.35,  "duration": 44.35, "frames": 1331, "label": "I · Fondasi Ruang Pra-1900" },
+    { "id": "ch02_krisis_air_1903",     "start": 69.35,  "end": 117.45, "duration": 48.10, "frames": 1443, "label": "II · Wabah 1900–1902 & Air Kasri 1903" },
+    { "id": "ch03_kalimas_gemeente",    "start": 117.45, "end": 145.70, "duration": 28.25, "frames": 848,  "label": "III · Sampah Kali Mas & Gemeente 1906" },
+    { "id": "ch04_wabah_tillema",       "start": 145.70, "end": 196.45, "duration": 50.75, "frames": 1522, "label": "IV · Mortalitas 1910 & Rantai Kausal" },
+    { "id": "ch05_ketabang_aturan",     "start": 196.45, "end": 235.95, "duration": 39.50, "frames": 1185, "label": "V · Ketabang 1917 & Banjir Peneleh 1924" },
+    { "id": "ch06a_kampongverbetering", "start": 235.95, "end": 278.00, "duration": 42.05, "frames": 1261, "label": "VI · Kampongverbetering 1925–1928" },
+    { "id": "ch06b_benturan_budaya",    "start": 278.00, "end": 312.50, "duration": 34.50, "frames": 1035, "label": "VI · 1930–1931 & Benturan Budaya" },
+    { "id": "ch07_kesimpulan_kredit",   "start": 312.50, "end": 352.00, "duration": 39.50, "frames": 1185, "label": "Penutup · Kesimpulan & Kredit Arsip" }
+  ]
+}

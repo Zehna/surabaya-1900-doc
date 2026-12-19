@@ -1,0 +1,239 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0c141b;
+    }
+
+    /* BEAT 1: TornPaperSplit + DepthOccludedTitle (0.00 - 11.45s) */
+    #c1a-b1 { position: absolute; inset: 0; overflow: hidden; }
+    #c1a-sky-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #d8ccb4 0%, #c2b296 42%, #8e7e67 100%);
+    }
+    #c1a-news-paper {
+      position: absolute; inset: -30px;
+      width: 1980px; height: 1140px; object-fit: cover;
+      opacity: 0.28; mix-blend-mode: multiply;
+    }
+    #c1a-hero-back {
+      position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      object-fit: cover; object-position: center 42%;
+      filter: sepia(0.28) contrast(1.08) brightness(0.9);
+      opacity: 0.9;
+    }
+    #c1a-occluded-title {
+      position: absolute; left: 0; right: 0; top: 34px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-weight: 900;
+      font-size: 210px;
+      line-height: 0.92;
+      letter-spacing: 0.06em;
+      color: #c8302a;
+      text-shadow: 0 18px 46px rgba(20, 12, 8, 0.35);
+      pointer-events: none;
+    }
+    #c1a-hero-fg {
+      position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      object-fit: cover; object-position: center 42%;
+      filter: sepia(0.22) contrast(1.1) brightness(0.88);
+      pointer-events: none;
+    }
+    #c1a-torn-left {
+      position: absolute; left: -30px; top: 0; width: 650px; height: 1100px;
+      padding: 170px 64px 80px 98px;
+      background: #f2e9d6;
+      box-shadow: 24px 0 60px rgba(0, 0, 0, 0.42);
+      clip-path: polygon(0 0, 92% 0, 88% 12%, 95% 24%, 87% 37%, 93% 49%, 86% 62%, 94% 75%, 88% 88%, 92% 100%, 0 100%);
+    }
+    #c1a-torn-left .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 16px; font-weight: 700; letter-spacing: 0.16em;
+      color: #c8302a; text-transform: uppercase;
+    }
+    #c1a-torn-left .quote-text {
+      margin-top: 24px;
+      font-family: "EB Garamond", serif;
+      font-size: 46px; font-weight: 600; font-style: italic;
+      line-height: 1.22; color: #171412;
+    }
+    #c1a-torn-left .quote-src {
+      margin-top: 22px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 16px; color: #4a4138;
+      border-top: 2px solid #171412; padding-top: 12px;
+    }
+    #c1a-hand {
+      position: absolute; right: 110px; bottom: 130px;
+      width: 240px; height: auto;
+      opacity: 0; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45));
+      pointer-events: none;
+    }
+    #c1a-trash-tag {
+      position: absolute; right: 130px; bottom: 268px;
+      background: #ffe619; color: #171412;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 30px; letter-spacing: 0.04em;
+      padding: 12px 24px;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.42);
+    }
+
+    /* BEAT 2: MuseumSpotlightFrame Identity Card (11.45 - 25.00s) */
+    #c1a-b2 { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+    #c1a-b2-bgimg {
+      position: absolute; inset: -30px; width: 1980px; height: 1140px;
+      object-fit: cover; filter: grayscale(0.9) contrast(1.1) brightness(0.28);
+      opacity: 0.42;
+    }
+    #c1a-id-stage {
+      position: absolute; left: 160px; right: 160px; top: 145px;
+      display: flex; align-items: center; gap: 76px;
+    }
+    #c1a-id-frame {
+      width: 580px; flex-shrink: 0;
+    }
+    #c1a-id-right {
+      flex: 1; color: #f6efe0;
+    }
+    #c1a-id-kicker {
+      display: inline-block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 16px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #171412; background: #ffe619;
+      padding: 7px 16px;
+    }
+    #c1a-id-title {
+      margin-top: 22px;
+      font-family: "Playfair Display", serif;
+      font-size: 62px; font-weight: 900; line-height: 1.08;
+      color: #f8f2e4;
+      text-shadow: 0 10px 26px rgba(0,0,0,0.5);
+    }
+    #c1a-id-rule {
+      width: 180px; height: 6px; background: #c8302a;
+      margin: 26px 0; transform-origin: left center;
+    }
+    #c1a-id-name {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 38px; letter-spacing: 0.02em; color: #ffffff;
+    }
+    #c1a-id-npm {
+      margin-top: 10px;
+      display: inline-block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 26px; font-weight: 700; letter-spacing: 0.08em;
+      color: #171412; background: #f5efe1;
+      border-left: 7px solid #c8302a;
+      padding: 10px 22px;
+    }
+    #c1a-id-univ {
+      margin-top: 16px;
+      font-family: "EB Garamond", serif;
+      font-size: 30px; font-style: italic; color: #d8ccb4;
+    }
+  </style>
+
+  <div id="root" data-composition-id="ch01a_hook_identitas" data-width="1920" data-height="1080" data-duration="25">
+    <!-- BEAT 1: Prolog Jejak Langkah & DepthOccludedTitle -->
+    <div id="c1a-b1" class="clip" data-start="0" data-duration="11.55" data-track-index="1">
+      <div id="c1a-sky-bg"></div>
+      <img id="c1a-news-paper" src="assets/textures/old_paper.jpg" alt="" />
+      <img id="c1a-hero-back" src="assets/photos/cropped/kitlv_1404626_kalimas_kampong.jpg" alt="Kali Mas Kampong Baroe" />
+      <div id="c1a-occluded-title" data-layout-allow-overlap="true" data-layout-allow-occlusion="true">SOERABAJA</div>
+      <img id="c1a-hero-fg" src="assets/photos/cutouts/kalimas_fg.png" alt="Siluet Kali Mas" data-layout-ignore="true" />
+
+      <div id="c1a-torn-left" data-layout-allow-overflow="true">
+        <div class="kicker">PROLOG · AWAL ABAD KE-20</div>
+        <div class="quote-text">“Di balik gemerlap kota pelabuhan terbesar di Hindia Timur, <span id="c1a-hl1" class="hl-sweep">sampahnya berserakan</span> di mana-mana.”</div>
+        <div class="quote-src">Terinspirasi roman <strong>Jejak Langkah</strong><br/>Pramoedya Ananta Toer</div>
+      </div>
+
+      <div id="c1a-trash-tag">KOTA PELABUHAN · ±1900</div>
+      <img id="c1a-hand" src="assets/textures/hand_engraving.png" alt="" data-layout-ignore="true" />
+      <div class="chapter-badge"><span>PROLOG</span><span style="opacity:.5">|</span><span>1900–1931</span></div>
+      <div class="source-credit"><strong>KITLV 1404626</strong><br/>Kali Mas – Kampong Baroe · CC BY 4.0</div>
+    </div>
+
+    <!-- BEAT 2: MuseumSpotlightFrame Identity Card -->
+    <div id="c1a-b2" class="clip" data-start="11.45" data-duration="13.55" data-track-index="2">
+      <div class="stage-wall"></div>
+      <img id="c1a-b2-bgimg" src="assets/photos/viaduct_pasar_besar_1926.jpg" alt="" />
+      <div class="spotlight-cone"></div>
+
+      <div id="c1a-id-stage">
+        <div id="c1a-id-frame" class="museum-frame">
+          <div class="museum-mat">
+            <img src="assets/photos/kalimas_dermaga.jpg" alt="Dermaga Kali Mas" />
+          </div>
+          <div class="museum-placard">
+            <div class="pl-kicker">ARSIP KOTA · H. SALZWEDEL</div>
+            <div class="pl-title">Dermaga Kali Mas, Soerabaja</div>
+            <div class="pl-meta">Tropenmuseum TMnr 60005118 · 1870–1891</div>
+          </div>
+        </div>
+
+        <div id="c1a-id-right">
+          <div id="c1a-id-kicker">UAS Kebudayaan &amp; Lingkungan · 2026/2027</div>
+          <h1 id="c1a-id-title">Jejak Krisis Ekologi Kota:<br/><span style="color:#ffe619">Sampah, Banjir &amp; Wabah Kolera</span><br/>Surabaya Awal 1900-an</h1>
+          <div id="c1a-id-rule"></div>
+          <div id="c1a-id-name">Benny Wira Sanjaya</div>
+          <div id="c1a-id-npm" data-var-text="student_npm">NPM: [ISI NPM ASLI]</div>
+          <div id="c1a-id-univ">Ilmu Sejarah · Fakultas Ilmu Budaya · Universitas Padjadjaran</div>
+        </div>
+      </div>
+
+      <div class="chapter-badge"><span>DOKUMENTER SEJARAH</span><span style="opacity:.5">|</span><span>IDENTITAS</span></div>
+      <div class="source-credit"><strong>TMnr 60005118 &amp; 10007571</strong><br/>Wereldmuseum · CC BY-SA 3.0</div>
+    </div>
+
+    <div id="c1a-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
+    <div class="grain-overlay" data-layout-ignore="true"></div>
+    <div class="vignette-overlay" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      const V = window.VoxMuseum;
+      const tl = gsap.timeline({ paused: true });
+
+      // Beat 1: Hook (0.00 - 11.45s)
+      V.plateDrift(tl, "#c1a-hero-back", 0, 11.5, { s0: 1.0, s1: 1.08, x0: 0, x1: -28 });
+      V.plateDrift(tl, "#c1a-hero-fg", 0, 11.5, { s0: 1.0, s1: 1.11, x0: 0, x1: -44 });
+      tl.fromTo("#c1a-occluded-title", { y: 90, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.95, ease: "power4.out" }, 0.35);
+      tl.to("#c1a-occluded-title", { y: -18, scale: 1.04, duration: 10.0, ease: "none" }, 1.3);
+      tl.fromTo("#c1a-torn-left", { x: -680 }, { x: 0, duration: 0.62, ease: "power4.out" }, 1.45);
+      V.hlSweep(tl, "#c1a-hl1", 8.8, 0.55);
+      V.collagePop(tl, "#c1a-trash-tag", 5.8, { y: 36, rot: -2.5 });
+      tl.fromTo("#c1a-hand", { opacity: 0, x: 90, rotation: 165 }, { opacity: 0.95, x: 0, rotation: 158, duration: 0.48, ease: V.stepEase("back.out(1.5)", 0.48, 12) }, 6.4);
+      V.cutSlideOut(tl, "#c1a-b1", 11.15, -200, 0.32);
+
+      // Beat 2: Identity (11.45 - 25.00s)
+      tl.fromTo("#c1a-b2", { opacity: 0.25 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 11.45);
+      V.plateDrift(tl, "#c1a-b2-bgimg", 11.45, 13.55, { s0: 1.02, s1: 1.09, x0: 16, x1: -20 });
+      V.frameSwing(tl, "#c1a-id-frame", 11.6, -5.5, -1.8);
+      tl.fromTo("#c1a-id-kicker", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 12.1);
+      tl.fromTo("#c1a-id-title", { opacity: 0, y: 38 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, 12.45);
+      V.redBarReveal(tl, "#c1a-id-rule", 13.0, 0.45);
+      tl.fromTo("#c1a-id-name", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 13.25);
+      V.collagePop(tl, "#c1a-id-npm", 13.65, { y: 24, rot: 0 });
+      tl.fromTo("#c1a-id-univ", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 14.0);
+      // Exit into ch01b
+      V.cutSlideOut(tl, "#c1a-id-stage", 24.65, -220, 0.32);
+
+      V.mountCaptions(tl, "c1a-cap", [
+        { s: 0.2, e: 5.4, html: "Dalam roman <span class='cap-em'>Jejak Langkah</span>, Pramoedya mencatat kontras awal abad ke-20…" },
+        { s: 5.4, e: 11.2, html: "…di balik gemerlap Surabaya sebagai kota pelabuhan terbesar, <span class='cap-red'>sampah berserakan</span>." },
+        { s: 11.75, e: 16.5, html: "Benny Wira Sanjaya — Ilmu Sejarah, <span class='cap-em'>Universitas Padjadjaran</span>" },
+        { s: 16.5, e: 24.6, html: "Hubungan tata kelola sampah, banjir, dan <span class='cap-red'>wabah kolera</span> di Surabaya awal 1900-an." }
+      ]);
+
+      window.__timelines["ch01a_hook_identitas"] = tl;
+    })();
+  </script>
+</template>
