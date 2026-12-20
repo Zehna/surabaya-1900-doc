@@ -3,10 +3,6 @@ name: Render Surabaya 1900 Documentary (9-Worker Parallel Matrix)
 on:
   workflow_dispatch:
     inputs:
-      student_npm:
-        description: "NPM asli Benny Wira Sanjaya (contoh: 180310230001)"
-        required: false
-        default: "NPM: [ISI NPM ASLI]"
       quality:
         description: "HyperFrames render quality (draft | standard | looks | delivery)"
         required: false
@@ -18,6 +14,10 @@ on:
       - "compositions/**"
       - "components/**"
       - "timeline/**"
+      - "scripts/build_doc_audio_v3.py"
+      - "audio/VO_Halus_Surabaya_1900an.mp3"
+      - "audio/bgm/**"
+      - "audio/sfx/**"
       - "audio/master_mix.m4a"
       - ".github/workflows/render-video.yml"
 
@@ -71,7 +71,7 @@ jobs:
 
       - name: Lint chapter & build standalone wrapper
         run: |
-          node scripts/build_chapter_wrapper.mjs "${{ matrix.chapter }}" "${{ github.event.inputs.student_npm || 'NPM: [ISI NPM ASLI]' }}"
+          node scripts/build_chapter_wrapper.mjs "${{ matrix.chapter }}"
           npx hyperframes lint "out/chapters/${{ matrix.chapter }}"
 
       - name: Render chapter MP4 (${{ matrix.chapter }})
@@ -106,10 +106,15 @@ jobs:
           path: clips
           merge-multiple: true
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg & Python audio DSP dependencies
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg python3-numpy python3-scipy python3-soundfile
+
+      - name: Build phone-audible Vox v3 master audio (-14.5 LUFS, 5-act score + 11 SFX)
+        run: |
+          python3 -u scripts/build_doc_audio_v3.py
+          ls -lh audio/master_mix.m4a
 
       - name: Concatenate 9 chapters & mux mastered stereo audio (-15.5 LUFS)
         run: |
@@ -137,6 +142,8 @@ jobs:
           ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
           ffmpeg -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -n 14
           ffmpeg -y -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -vf "fps=1/22,scale=480:-1,tile=4x4" -frames:v 1 QA_contact_sheet_16.jpg
+          ffmpeg -y -ss 17 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch01a_id_nonpm.jpg
+          ffmpeg -y -ss 347 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch07_credits_nonpm.jpg
 
       - uses: actions/upload-artifact@v4
         with:
@@ -144,4 +151,7 @@ jobs:
           path: |
             FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
             QA_contact_sheet_16.jpg
+            qa_ch01a_id_nonpm.jpg
+            qa_ch07_credits_nonpm.jpg
+            audio/master_mix.m4a
           retention-days: 14

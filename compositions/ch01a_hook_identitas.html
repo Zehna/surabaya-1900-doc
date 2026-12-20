@@ -121,21 +121,12 @@
     }
     #c1a-id-name {
       font-family: "Archivo Black", sans-serif;
-      font-size: 38px; letter-spacing: 0.02em; color: #ffffff;
-    }
-    #c1a-id-npm {
-      margin-top: 10px;
-      display: inline-block;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 26px; font-weight: 700; letter-spacing: 0.08em;
-      color: #171412; background: #f5efe1;
-      border-left: 7px solid #c8302a;
-      padding: 10px 22px;
+      font-size: 44px; letter-spacing: 0.02em; color: #ffe619;
     }
     #c1a-id-univ {
-      margin-top: 16px;
+      margin-top: 12px;
       font-family: "EB Garamond", serif;
-      font-size: 30px; font-style: italic; color: #d8ccb4;
+      font-size: 32px; font-style: italic; color: #e9e0cc;
     }
   </style>
 
@@ -182,7 +173,6 @@
           <h1 id="c1a-id-title">Jejak Krisis Ekologi Kota:<br/><span style="color:#ffe619">Sampah, Banjir &amp; Wabah Kolera</span><br/>Surabaya Awal 1900-an</h1>
           <div id="c1a-id-rule"></div>
           <div id="c1a-id-name">Benny Wira Sanjaya</div>
-          <div id="c1a-id-npm" data-var-text="student_npm">NPM: [ISI NPM ASLI]</div>
           <div id="c1a-id-univ">Ilmu Sejarah · Fakultas Ilmu Budaya · Universitas Padjadjaran</div>
         </div>
       </div>
@@ -219,8 +209,7 @@
       tl.fromTo("#c1a-id-title", { opacity: 0, y: 38 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, 12.45);
       V.redBarReveal(tl, "#c1a-id-rule", 13.0, 0.45);
       tl.fromTo("#c1a-id-name", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 13.25);
-      V.collagePop(tl, "#c1a-id-npm", 13.65, { y: 24, rot: 0 });
-      tl.fromTo("#c1a-id-univ", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 14.0);
+      tl.fromTo("#c1a-id-univ", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 13.65);
       // Exit into ch01b
       V.cutSlideOut(tl, "#c1a-id-stage", 24.65, -220, 0.32);
 

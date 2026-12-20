@@ -1,17 +1,16 @@
 #!/usr/bin/env node
 /**
  * Builds a clean standalone HyperFrames project directory for one chapter
- * under out/chapters/<chapter_id>/ with symlinks to shared assets & components,
- * injecting student_npm cleanly so GitHub Actions renders all 9 workers independently.
+ * under out/chapters/<chapter_id>/ with hardlinked shared assets & components
+ * so GitHub Actions renders all 9 workers independently.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const chapterId = process.argv[2];
-const studentNpm = process.argv[3] || "NPM: [ISI NPM ASLI]";
 if (!chapterId) {
-  console.error("Usage: node scripts/build_chapter_wrapper.mjs <chapter_id> [student_npm]");
+  console.error("Usage: node scripts/build_chapter_wrapper.mjs <chapter_id>");
   process.exit(1);
 }
 
@@ -33,12 +32,8 @@ const styleMatch = tpl.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
 const styleContent = styleMatch ? styleMatch[1] : "";
 const bodyContent = styleMatch ? tpl.replace(styleMatch[0], "") : tpl;
 
-// Inject student_npm into any data-var-text="student_npm" placeholder safely
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const patchedBody = bodyContent.replace(
-  /(data-var-text="student_npm"[^>]*>)[^<]*/g,
-  `$1${esc(studentNpm)}`
-);
+const patchedBody = bodyContent;
 
 const outDir = path.join(root, "out", "chapters", chapterId);
 fs.rmSync(outDir, { recursive: true, force: true });
