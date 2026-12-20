@@ -1,0 +1,67 @@
+name: Fast Remux v7 Hybrid 2.5D + MossFormer2 Studio VO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [v7-hybrid-25d]
+    paths:
+      - "vo_lab/remux_v7_mf2.py"
+      - ".github/workflows/remux-v7-mf2.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  remux-v7-mf2:
+    name: Mix v5 Audio (MossFormer2 VO) & Lossless Remux v7 MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download existing v7 Hybrid 2.5D video artifact (run 50590819524)
+        uses: actions/download-artifact@v4
+        with:
+          name: FINAL-Video-v7-Hybrid25D-Surabaya-1900an
+          run-id: 50590819524
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: in_video
+
+      - name: Download winning MossFormer2_SE_48K VO artifact (run 50594667429)
+        uses: actions/download-artifact@v4
+        with:
+          name: VO-Studio-AI-MossFormer2
+          run-id: 50594667429
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: in_vo
+
+      - name: Install FFmpeg & Python audio DSP dependencies
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg python3-numpy python3-scipy python3-soundfile
+
+      - name: Build master audio with MossFormer2_SE_48K VO & lossless video remux
+        env:
+          VO_PATH: in_vo/VO_Studio_AI_MossFormer2_Surabaya_1900an.mp3
+          OUT_M4A: out/remux_mf2/master_mix_v7_mf2.m4a
+        run: |
+          ls -lh in_video/ in_vo/
+          python3 -u vo_lab/remux_v7_mf2.py
+          ffmpeg -y -i in_video/FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -i out/remux_mf2/master_mix_v7_mf2.m4a \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy -c:a copy -movflags +faststart \
+            out/remux_mf2/FINAL_v7_Hybrid25D_Surabaya_1900an.mp4
+          echo "=== FFPROBE ==="
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 out/remux_mf2/FINAL_v7_Hybrid25D_Surabaya_1900an.mp4
+          echo "=== LOUDNORM FINAL ==="
+          ffmpeg -i out/remux_mf2/FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -n 14
+          ls -lh out/remux_mf2/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FINAL-Video-v7-MF2-Surabaya-1900an
+          path: |
+            out/remux_mf2/FINAL_v7_Hybrid25D_Surabaya_1900an.mp4
+            out/remux_mf2/master_mix_v7_mf2.m4a
+          retention-days: 14
