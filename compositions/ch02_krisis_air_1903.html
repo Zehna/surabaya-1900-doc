@@ -73,23 +73,27 @@
       font-family: "IBM Plex Mono", monospace; font-size: 19px; color: #d6e4da;
     }
     #c2-bars {
-      position: absolute; left: 100px; top: 325px; width: 960px; height: 530px;
+      position: absolute; left: 100px; top: 300px; width: 960px; height: 460px;
       display: flex; align-items: flex-end; justify-content: space-around;
-      border-bottom: 4px solid rgba(245, 239, 225, 0.8);
+      border-bottom: 4px solid rgba(245, 239, 225, 0.85);
       padding-bottom: 0;
     }
     .bar-col { width: 230px; display: flex; flex-direction: column; align-items: center; }
     .bar-val {
-      font-family: "Archivo Black", sans-serif; font-size: 54px; color: #f8f2e4; margin-bottom: 12px;
+      font-family: "Archivo Black", sans-serif; font-size: 52px; color: #f8f2e4; margin-bottom: 10px;
     }
     .bar-fill {
       width: 170px; transform-origin: bottom center;
       border-radius: 6px 6px 0 0;
       box-shadow: 0 -6px 26px rgba(0,0,0,0.28);
     }
+    #c2-bar-labels {
+      position: absolute; left: 100px; top: 778px; width: 960px;
+      display: flex; justify-content: space-around;
+    }
     .bar-lbl {
-      position: absolute; top: 548px; width: 230px; text-align: center;
-      font-family: "IBM Plex Mono", monospace; font-size: 19px; font-weight: 700; color: #f6efe0; line-height: 1.25;
+      width: 230px; text-align: center;
+      font-family: "IBM Plex Mono", monospace; font-size: 20px; font-weight: 700; color: #f6efe0; line-height: 1.25;
     }
     #c2-gubeng-card {
       position: absolute; right: 86px; top: 185px; width: 690px;
@@ -108,7 +112,7 @@
     <div id="c2-part-a" class="clip c2-layer" data-start="0" data-duration="25.1" data-track-index="1">
       <div class="stage-cutting-mat"></div>
       <div class="mat-border-frame"></div>
-      <div class="mat-ruler-label" style="left:76px;top:48px">ARSIP BUKTI · DE LOCOMOTIEF · 1901</div>
+      <div class="mat-ruler-label" style="left:76px;bottom:52px">ARSIP BUKTI · DE LOCOMOTIEF · 1901</div>
 
       <div id="c2-clip-card" class="torn-card">
         <div class="news-mast">De Locomotief</div>
@@ -148,27 +152,29 @@
     <div id="c2-part-b" class="clip c2-layer" data-start="24.85" data-duration="23.25" data-track-index="2">
       <div class="stage-cutting-mat"></div>
       <div class="mat-border-frame"></div>
-      <div class="mat-ruler-label" style="left:76px;top:48px">INFOGRAFIS VEKTOR 02 · KETIMPANGAN AIR BERSIH 1903</div>
+      <div class="mat-ruler-label" style="left:76px;bottom:52px">INFOGRAFIS VEKTOR 02 · KETIMPANGAN AIR BERSIH 1903</div>
 
       <div id="c2-chart-title">Alokasi Air Bersih<br/><span style="color:#ffe619">Mata Air Kasri · Nov 1903</span></div>
       <div id="c2-chart-sub">Liter per jiwa per hari — Kritik H. van Kol di Parlemen Belanda</div>
 
       <div id="c2-bars">
-        <div class="bar-col" style="position:relative">
+        <div class="bar-col">
           <div class="bar-val"><span id="c2-v1">0</span> L</div>
-          <div id="c2-bar1" class="bar-fill" style="height:410px;background:#66cfff"></div>
-          <div class="bar-lbl">WARGA<br/>EROPA</div>
+          <div id="c2-bar1" class="bar-fill" style="height:370px;background:#66cfff"></div>
         </div>
-        <div class="bar-col" style="position:relative">
+        <div class="bar-col">
           <div class="bar-val"><span id="c2-v2">0</span> L</div>
-          <div id="c2-bar2" class="bar-fill" style="height:137px;background:#ffe619"></div>
-          <div class="bar-lbl">PRIBUMI<br/>KOTA</div>
+          <div id="c2-bar2" class="bar-fill" style="height:124px;background:#ffe619"></div>
         </div>
-        <div class="bar-col" style="position:relative">
+        <div class="bar-col">
           <div class="bar-val" style="color:#ff8a84"><span id="c2-v3">0</span> L</div>
           <div id="c2-bar3" class="bar-fill" style="height:22px;background:#c8302a"></div>
-          <div class="bar-lbl" style="color:#ffb3af">WARGA DESA<br/>MATA AIR</div>
         </div>
+      </div>
+      <div id="c2-bar-labels">
+        <div class="bar-lbl">WARGA<br/>EROPA</div>
+        <div class="bar-lbl">PRIBUMI<br/>KOTA</div>
+        <div class="bar-lbl" style="color:#ffb3af">WARGA DESA<br/>MATA AIR</div>
       </div>
 
       <div id="c2-gubeng-card" class="museum-frame">

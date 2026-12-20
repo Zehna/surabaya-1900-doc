@@ -22,26 +22,26 @@
     }
     #c1a-hero-back {
       position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
-      object-fit: cover; object-position: center 42%;
-      filter: sepia(0.28) contrast(1.08) brightness(0.9);
-      opacity: 0.9;
+      object-fit: cover; object-position: center 4%;
+      filter: sepia(0.26) contrast(1.08) brightness(0.92);
+      opacity: 0.92;
     }
     #c1a-occluded-title {
-      position: absolute; left: 0; right: 0; top: 34px;
+      position: absolute; left: 600px; right: 40px; top: 28px;
       text-align: center;
       font-family: "Playfair Display", serif;
       font-weight: 900;
-      font-size: 210px;
+      font-size: 168px;
       line-height: 0.92;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: #c8302a;
       text-shadow: 0 18px 46px rgba(20, 12, 8, 0.35);
       pointer-events: none;
     }
     #c1a-hero-fg {
       position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
-      object-fit: cover; object-position: center 42%;
-      filter: sepia(0.22) contrast(1.1) brightness(0.88);
+      object-fit: cover; object-position: center 4%;
+      filter: sepia(0.22) contrast(1.1) brightness(0.9);
       pointer-events: none;
     }
     #c1a-torn-left {
@@ -205,8 +205,8 @@
       // Beat 1: Hook (0.00 - 11.45s)
       V.plateDrift(tl, "#c1a-hero-back", 0, 11.5, { s0: 1.0, s1: 1.08, x0: 0, x1: -28 });
       V.plateDrift(tl, "#c1a-hero-fg", 0, 11.5, { s0: 1.0, s1: 1.11, x0: 0, x1: -44 });
-      tl.fromTo("#c1a-occluded-title", { y: 90, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.95, ease: "power4.out" }, 0.35);
-      tl.to("#c1a-occluded-title", { y: -18, scale: 1.04, duration: 10.0, ease: "none" }, 1.3);
+      tl.fromTo("#c1a-occluded-title", { y: 80, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.95, ease: "power4.out" }, 0.35);
+      tl.to("#c1a-occluded-title", { y: -12, scale: 1.03, duration: 10.0, ease: "none" }, 1.3);
       tl.fromTo("#c1a-torn-left", { x: -680 }, { x: 0, duration: 0.62, ease: "power4.out" }, 1.45);
       V.hlSweep(tl, "#c1a-hl1", 8.8, 0.55);
       V.collagePop(tl, "#c1a-trash-tag", 5.8, { y: 36, rot: -2.5 });
