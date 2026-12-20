@@ -1,14 +1,14 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #141c22; }
-    .c3-layer { position: absolute; inset: 0; overflow: hidden; }
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0a141b; }
+    .c3-layer { position: absolute; inset: 0; overflow: hidden; z-index: 12; pointer-events: none; }
 
-    /* Part A: Bintang Soerabaja 1904 + RedLoupeCallout (0 - 13.4s local = 117.45 - 130.85s abs) */
-    #c3-bg-kalimas {
-      position: absolute; inset: -30px; width: 1980px; height: 1140px;
-      object-fit: cover; filter: sepia(0.32) contrast(1.06) brightness(0.62);
-    }
-    #c3-loupe-ring { left: 1110px; top: 360px; width: 220px; height: 220px; }
+    /* Direct-child 2.5D videos */
+    #c3-vid-boats { z-index: 1; opacity: 0; }
+    #c3-vid-station { z-index: 2; opacity: 0; }
+
+    /* Part A: Bintang Soerabaja 1904 + RedLoupeCallout over 2.5D Kali Mas */
+    #c3-loupe-ring { left: 1110px; top: 360px; width: 220px; height: 220px; z-index: 14; }
     #c3-loupe-zoom {
       left: 1120px; top: 145px; width: 690px; height: 390px;
       border-radius: 6px;
@@ -16,11 +16,12 @@
       background-size: 1850px auto;
       background-position: -680px -430px;
       background-repeat: no-repeat;
-      filter: sepia(0.18) contrast(1.14);
+      filter: sepia(0.18) contrast(1.16);
+      z-index: 14;
     }
     #c3-torn-quote {
       position: absolute; left: 88px; top: 195px; width: 880px;
-      padding: 40px 48px;
+      padding: 40px 48px; z-index: 15;
     }
     #c3-torn-quote .qt-head {
       font-family: "Playfair Display", serif; font-size: 40px; font-weight: 900; color: #171412;
@@ -33,14 +34,11 @@
       margin-top: 22px; font-family: "EB Garamond", serif; font-size: 36px; line-height: 1.32; color: #1c1814;
     }
 
-    /* Part B: 1906 Population & Gemeente Soerabaja (13.35 - 28.25s local) */
+    /* Part B: 1906 Population & Gemeente Soerabaja over 2.5D Station Kotta */
     #c3-part-b { opacity: 0; }
-    #c3-b2-bg {
-      position: absolute; inset: -30px; width: 1980px; height: 1140px;
-      object-fit: cover; filter: grayscale(0.8) brightness(0.24);
-    }
     #c3-stat-col {
-      position: absolute; left: 96px; top: 165px; width: 820px; color: #f6efe0;
+      position: absolute; left: 96px; top: 155px; width: 840px; color: #f6efe0;
+      padding: 36px 40px; border-radius: 4px; z-index: 14;
     }
     #c3-stat-kicker { font-family: "IBM Plex Mono", monospace; font-size: 16px; letter-spacing: 0.16em; color: #ffe619; font-weight: 700; }
     #c3-stat-big { font-family: "Archivo Black", sans-serif; font-size: 104px; line-height: 1.0; margin-top: 8px; color: #ffffff; }
@@ -48,22 +46,29 @@
     #c3-ethnic { margin-top: 34px; display: flex; flex-direction: column; gap: 12px; }
     .eth-row { display: flex; align-items: center; gap: 16px; font-family: "IBM Plex Mono", monospace; font-size: 17px; }
     .eth-name { width: 170px; color: #e9e0cc; }
-    .eth-track { flex: 1; height: 22px; background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden; }
+    .eth-track { flex: 1; height: 22px; background: rgba(255,255,255,0.14); border-radius: 3px; overflow: hidden; }
     .eth-fill { height: 100%; transform-origin: left center; }
     .eth-num { width: 130px; text-align: right; color: #ffe619; font-weight: 700; }
     #c3-gemeente-stamp {
       left: 1030px; top: 205px; width: 760px; text-align: center;
-      padding: 28px 34px;
+      padding: 28px 34px; z-index: 16;
     }
     #c3-frame-city {
-      position: absolute; left: 1095px; top: 392px; width: 615px;
+      position: absolute; left: 1095px; top: 392px; width: 615px; z-index: 15;
     }
   </style>
 
   <div id="root" data-composition-id="ch03_kalimas_gemeente" data-width="1920" data-height="1080" data-duration="26.65">
+    <!-- Direct-child 2.5D Parallax Video Layers -->
+    <video id="c3-vid-boats" class="clip da25d-video" src="assets/25d_clips/ch03_kalimas_boats.mp4" data-start="0" data-duration="12.78" muted playsinline preload="auto" data-track-index="1" data-layout-ignore="true"></video>
+    <video id="c3-vid-station" class="clip da25d-video" src="assets/25d_clips/ch03_station_drift.mp4" data-start="12.59" data-duration="14.06" muted playsinline preload="auto" data-track-index="2" data-layout-ignore="true"></video>
+
+    <div class="da25d-cold-wash" data-layout-ignore="true"></div>
+    <div id="c3-fog-a" class="da25d-fog-layer da25d-fog-a" data-layout-ignore="true"></div>
+    <div id="c3-dust" class="da25d-dust-layer" data-layout-ignore="true"></div>
+
     <!-- Part A: Bintang Soerabaja 1904 -->
-    <div id="c3-part-a" class="clip c3-layer" data-start="0" data-duration="12.78" data-track-index="1">
-      <img id="c3-bg-kalimas" src="assets/photos/cropped/kitlv_1404626_kalimas_kampong.jpg" alt="Kali Mas" />
+    <div id="c3-part-a" class="clip c3-layer" data-start="0" data-duration="12.78" data-track-index="3">
       <div id="c3-loupe-ring" class="loupe-ring"></div>
       <div id="c3-loupe-zoom" class="loupe-zoom-strip"></div>
 
@@ -79,12 +84,10 @@
     </div>
 
     <!-- Part B: 1906 Boom & Gemeente Soerabaja -->
-    <div id="c3-part-b" class="clip c3-layer" data-start="12.59" data-duration="14.06" data-track-index="2">
-      <div class="stage-wall"></div>
-      <img id="c3-b2-bg" src="assets/photos/cropped/kitlv_10944_pasar_besar.jpg" alt="Pasar Besar" />
+    <div id="c3-part-b" class="clip c3-layer" data-start="12.59" data-duration="14.06" data-track-index="4">
       <div class="spotlight-cone"></div>
 
-      <div id="c3-stat-col">
+      <div id="c3-stat-col" class="da25d-glass-panel">
         <div id="c3-stat-kicker">SENSUS &amp; REFORMASI PEMERINTAHAN · 1906</div>
         <div id="c3-stat-big"><span id="c3-pop-1906">0</span></div>
         <div id="c3-stat-lbl">jiwa penduduk Surabaya (von Faber, 1936)</div>
@@ -115,26 +118,35 @@
       <div class="chapter-badge"><span>BAB III</span><span style="opacity:.5">|</span><span>GEMEENTE 1906</span></div>
     </div>
 
+    <img id="c3-glass" class="da25d-cracked-glass" src="assets/overlays/cracked_glass_edge.png" alt="" data-layout-ignore="true" />
+    <img class="da25d-scratches" src="assets/overlays/archival_scratches.png" alt="" data-layout-ignore="true" />
     <div id="c3-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
     <div class="grain-overlay" data-layout-ignore="true"></div>
-    <div class="vignette-overlay" data-layout-ignore="true"></div>
+    <div class="da25d-vignette-deep" data-layout-ignore="true"></div>
   </div>
 
   <script>
     (function () {
       const V = window.VoxMuseum;
+      const D = window.DarkArchival;
       const tl = gsap.timeline({ paused: true });
 
-      // Part A
-      V.plateDrift(tl, "#c3-bg-kalimas", 0.0, 12.64, { s0: 1.0, s1: 1.09, x0: 0, x1: -26 });
-      V.collagePop(tl, "#c3-torn-quote", 0.33, { y: 40, rot: -1.6 });
+      D.fogDrift(tl, "#c3-fog-a", 0.0, 26.65, { x0: -180, x1: 80, op0: 0.24, op1: 0.30 });
+      D.mountDustMotes(tl, "c3-dust", 0.0, 26.65, 16, 1904);
+      D.glassReveal(tl, "#c3-glass", 0.0, 1.0, 0.28);
+
+      // Part A over 2.5D Kali Mas boats
+      tl.fromTo("#c3-vid-boats", { opacity: 0.25 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0.0);
+      D.rackFocusIn(tl, "#c3-torn-quote", 0.33, 0.65, 8);
       V.collagePop(tl, "#c3-loupe-ring", 2.08, { scale: 1.3 });
       V.collagePop(tl, "#c3-loupe-zoom", 2.45, { y: -26, rot: 0.8 });
       V.hlSweep(tl, "#c3-hl-1", 5.85, 0.55);
       V.hlSweep(tl, "#c3-hl-2", 9.06, 0.55);
       V.cutSlideOut(tl, "#c3-part-a", 12.34, -220, 0.32);
+      tl.to("#c3-vid-boats", { opacity: 0, duration: 0.32, ease: "power2.in" }, 12.42);
 
-      // Part B
+      // Part B over 2.5D Station Kotta drift
+      tl.fromTo("#c3-vid-station", { opacity: 0.0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 12.59);
       tl.fromTo("#c3-part-b", { opacity: 0.28, x: 180 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 12.59);
       V.countTo(tl, "#c3-pop-1906", 0, 150188, 13.58, 1.3);
       tl.fromTo("#c3-ethnic .eth-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.75, stagger: 0.14, ease: "power3.out" }, 15.09);
@@ -148,7 +160,6 @@
         { s: 18.87, e: 26.04, html: "1 April 1906: berdirinya <span class='cap-em'>Gemeente Soerabaja</span>, awal tata kelola kota modern." }
       ]);
 
-      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
       /* fade-badge-auto */
       tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch03_kalimas_gemeente"] = tl;

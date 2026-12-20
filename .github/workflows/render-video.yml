@@ -1,4 +1,4 @@
-name: Render Surabaya 1900 Documentary (9-Worker Parallel Matrix)
+name: Render Surabaya 1900 v7 Hybrid 2.5D (Depth-Anything-V2 + 9-Worker Matrix)
 
 on:
   workflow_dispatch:
@@ -8,22 +8,74 @@ on:
         required: false
         default: "standard"
   push:
-    branches: [main]
+    branches: [v7-hybrid-25d]
     paths:
       - "index.html"
       - "compositions/**"
       - "components/**"
       - "timeline/**"
-      - "scripts/build_doc_audio_v4.py"
+      - "scripts/**"
       - "audio/vo_v6_edited.mp3"
-      - "timeline/chapters_v6.json"
-      - "audio/bgm/**"
-      - "audio/sfx/**"
       - ".github/workflows/render-video.yml"
 
 jobs:
+  prep-25d:
+    name: Prep 2.5D Depth-Anything-V2 Clips & Procedural Overlays
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends ffmpeg
+
+      - name: Cache HuggingFace Depth-Anything-V2 weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-dav2-small-${{ runner.os }}
+
+      - name: Install CPU PyTorch, Transformers, OpenCV
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir transformers opencv-python-headless pillow numpy scipy
+
+      - name: Generate procedural Mode B overlays (cracked glass, fog sheets, scratches)
+        run: |
+          python3 -u scripts/generate_dark_overlays.py
+          ls -lh assets/overlays/
+
+      - name: Run Depth-Anything-V2 16-bit & render 7 2.5D MP4 clips (1920x1080 @ 30fps)
+        run: |
+          python3 -u scripts/prep_25d_parallax.py
+          ls -lh assets/25d_clips/ out/qa_25d/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assets-25d
+          path: |
+            assets/25d_clips/*.mp4
+            assets/overlays/*.png
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QA-25d-prep
+          path: |
+            out/qa_25d/qa_depth_sheet.jpg
+            out/qa_25d/qa_25d_clips_sheet.jpg
+          retention-days: 14
+
   render-chapters:
     name: Render ${{ matrix.chapter }}
+    needs: prep-25d
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -41,6 +93,11 @@ jobs:
           - ch07_kesimpulan_kredit
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: assets-25d
+          path: assets
 
       - uses: actions/setup-node@v4
         with:
@@ -71,6 +128,7 @@ jobs:
 
       - name: Lint chapter & build standalone wrapper
         run: |
+          ls -lh assets/25d_clips/ assets/overlays/
           node scripts/build_chapter_wrapper.mjs "${{ matrix.chapter }}"
           npx hyperframes lint "out/chapters/${{ matrix.chapter }}"
 
@@ -93,7 +151,7 @@ jobs:
           retention-days: 7
 
   stitch-final:
-    name: Stitch 9 Chapters & Mux Master Audio
+    name: Stitch 9 Chapters & Mux v5 Hybrid Audio
     needs: render-chapters
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -111,12 +169,12 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get update
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg python3-numpy python3-scipy python3-soundfile
 
-      - name: Build vivid Vox v4 master audio (RNNoise VO v6, -14.2 LUFS, 5-act score + 11 SFX)
+      - name: Build v5 Hybrid master audio (RNNoise VO v6 + Mode B sub/mist/glass SFX, -14.2 LUFS)
         run: |
-          python3 -u scripts/build_doc_audio_v4.py
+          python3 -u scripts/build_doc_audio_v5.py
           ls -lh audio/master_mix.m4a
 
-      - name: Concatenate 9 chapters & mux mastered stereo audio (-15.5 LUFS)
+      - name: Concatenate 9 chapters & mux mastered stereo audio
         run: |
           ls -lh clips/
           cat > list.txt << 'EOF'
@@ -134,26 +192,33 @@ jobs:
             -map 0:v:0 -map 1:a:0 \
             -c:v libx264 -preset fast -crf 18 -r 30 -pix_fmt yuv420p \
             -c:a copy -movflags +faststart \
-            FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
+            FINAL_v7_Hybrid25D_Surabaya_1900an.mp4
 
-      - name: Verify final MP4 streams, loudness & extract QA sheet
+      - name: Verify final MP4 streams, loudness & extract v7 QA stills
         run: |
-          ls -lh FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
-          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
-          ffmpeg -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -n 14
-          ffmpeg -y -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -vf "fps=1/22,scale=480:-1,tile=4x4" -frames:v 1 QA_contact_sheet_16.jpg
-          ffmpeg -y -ss 18 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch01a_v6.jpg
-          ffmpeg -y -ss 218 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch05_ketabang_v6.jpg
-          ffmpeg -y -ss 350 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch07_credits_v6.jpg
+          ls -lh FINAL_v7_Hybrid25D_Surabaya_1900an.mp4
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 FINAL_v7_Hybrid25D_Surabaya_1900an.mp4
+          ffmpeg -i FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -n 14
+          ffmpeg -i FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -vf "blackdetect=d=0.4:pix_th=0.06" -an -f null - 2>&1 | grep "black_start" || echo "BLACKDETECT_CLEAN=0"
+          ffmpeg -y -i FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -vf "fps=1/22,scale=480:-1,tile=4x4" -frames:v 1 QA_v7_contact_sheet_16.jpg
+          ffmpeg -y -ss 5 -i FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_v7_ch01a_hook.jpg
+          ffmpeg -y -ss 18 -i FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_v7_ch01a_id.jpg
+          ffmpeg -y -ss 134 -i FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_v7_ch03_kalimas.jpg
+          ffmpeg -y -ss 172 -i FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_v7_ch04_plague.jpg
+          ffmpeg -y -ss 196 -i FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_v7_ch04_causal.jpg
+          ffmpeg -y -ss 351 -i FINAL_v7_Hybrid25D_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_v7_ch07_credits.jpg
 
       - uses: actions/upload-artifact@v4
         with:
-          name: FINAL-Video-UAS-Surabaya-1900an
+          name: FINAL-Video-v7-Hybrid25D-Surabaya-1900an
           path: |
-            FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
-            QA_contact_sheet_16.jpg
-            qa_ch01a_v6.jpg
-            qa_ch05_ketabang_v6.jpg
-            qa_ch07_credits_v6.jpg
+            FINAL_v7_Hybrid25D_Surabaya_1900an.mp4
+            QA_v7_contact_sheet_16.jpg
+            qa_v7_ch01a_hook.jpg
+            qa_v7_ch01a_id.jpg
+            qa_v7_ch03_kalimas.jpg
+            qa_v7_ch04_plague.jpg
+            qa_v7_ch04_causal.jpg
+            qa_v7_ch07_credits.jpg
             audio/master_mix.m4a
           retention-days: 14

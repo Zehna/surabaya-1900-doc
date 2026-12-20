@@ -1,25 +1,24 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #13382a; }
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #091318; }
     .c4-layer { position: absolute; inset: 0; overflow: hidden; }
 
-    /* Part A: Dutch-angle desk — 1908 Cholera, 1910 Plague, Colombijn 57/1000 (0 - 22.35s local = 145.7 - 168.05s abs) */
-    #c4-desk-stage {
-      position: absolute; inset: 0;
-      perspective: 1100px;
-      background:
-        radial-gradient(ellipse at 40% 35%, rgba(88, 66, 46, 0.42), transparent 65%),
-        linear-gradient(155deg, #2a2119 0%, #191410 100%);
-    }
+    /* Direct-child 2.5D Dark Archival hero backdrop for Part A ONLY */
+    #c4-vid-ziekenhuis { z-index: 1; opacity: 0; }
+    #c4-modeb-fx { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+
+    /* Part A: Mode B Dark Archival 2.5D + Cracked Glass — 1908 Cholera, 1910 Plague, Colombijn 57/1000 */
+    #c4-part-a { z-index: 12; pointer-events: none; }
+    #c4-desk-stage { position: absolute; inset: 0; perspective: 1100px; }
     #c4-desk-plane { position: absolute; inset: 0; transform-origin: 50% 50%; }
-    #c4-rs-frame { position: absolute; left: 96px; top: 150px; width: 690px; }
-    #c4-aerial-pol { position: absolute; left: 205px; top: 600px; width: 470px; z-index: 4; }
+    #c4-rs-frame { position: absolute; left: 96px; top: 145px; width: 670px; }
+    #c4-aerial-pol { position: absolute; left: 210px; top: 585px; width: 465px; z-index: 4; }
     #c4-mort-panel {
       position: absolute; right: 92px; top: 145px; width: 880px;
       padding: 40px 46px;
-      background: #f5efe1;
+      background: rgba(245, 239, 225, 0.95);
       border-top: 10px solid #c8302a;
-      box-shadow: 0 30px 64px rgba(0,0,0,0.52);
+      box-shadow: 0 34px 72px rgba(0,0,0,0.68);
     }
     #c4-mort-kicker { font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.14em; color: #c8302a; }
     #c4-mort-big { font-family: "Archivo Black", sans-serif; font-size: 98px; color: #c8302a; line-height: 1.0; margin-top: 10px; }
@@ -33,8 +32,8 @@
       margin-top: 22px; font-family: "EB Garamond", serif; font-size: 27px; color: #3a332c; font-style: italic;
     }
 
-    /* Part B: Causal Chain Infographic + Tillema + Vibrio cholerae + Reinigingsdienst 1916 (22.25 - 50.75s local) */
-    #c4-part-b { opacity: 0; }
+    /* Part B: Mode A Green Cutting-Mat (Instant Infographic Readability!) */
+    #c4-part-b { opacity: 0; z-index: 20; }
     #c4-chain-head {
       position: absolute; left: 92px; top: 112px;
       font-family: "Playfair Display", serif; font-size: 48px; font-weight: 900; color: #f6efe0;
@@ -93,8 +92,20 @@
   </style>
 
   <div id="root" data-composition-id="ch04_wabah_tillema" data-width="1920" data-height="1080" data-duration="53.21">
-    <!-- Part A: 1908/1910 Outbreaks & Colombijn 57/1000 -->
-    <div id="c4-part-a" class="clip c4-layer" data-start="0" data-duration="23.59" data-track-index="1">
+    <!-- Direct-child 2.5D Dark Archival backdrop for Part A ONLY -->
+    <video id="c4-vid-ziekenhuis" class="clip da25d-video" src="assets/25d_clips/ch04_ziekenhuis_dark.mp4" data-start="0" data-duration="23.59" muted playsinline preload="auto" data-track-index="1" data-layout-ignore="true"></video>
+
+    <div id="c4-modeb-fx" data-layout-ignore="true">
+      <div class="da25d-cold-wash"></div>
+      <div id="c4-fog-a" class="da25d-fog-layer da25d-fog-a"></div>
+      <div id="c4-fog-b" class="da25d-fog-layer da25d-fog-b"></div>
+      <div id="c4-dust" class="da25d-dust-layer"></div>
+      <img id="c4-glass" class="da25d-cracked-glass" src="assets/overlays/cracked_glass_edge.png" alt="" style="opacity:0" />
+      <img class="da25d-scratches" src="assets/overlays/archival_scratches.png" alt="" />
+    </div>
+
+    <!-- Part A: Mode B — 1908/1910 Outbreaks & Colombijn 57/1000 -->
+    <div id="c4-part-a" class="clip c4-layer" data-start="0" data-duration="23.59" data-track-index="2">
       <div id="c4-desk-stage">
         <div id="c4-desk-plane">
           <div id="c4-rs-frame" class="museum-frame">
@@ -135,8 +146,8 @@
       <div class="chapter-badge"><span>BAB IV</span><span style="opacity:.5">|</span><span>KOLERA 1908 &amp; PES 1910</span></div>
     </div>
 
-    <!-- Part B: Causal Chain + Tillema + Vibrio cholerae + Reinigingsdienst 1916 -->
-    <div id="c4-part-b" class="clip c4-layer" data-start="23.33" data-duration="29.88" data-track-index="2">
+    <!-- Part B: Mode A — Green Cutting-Mat Causal Chain + Tillema + Vibrio cholerae + Reinigingsdienst 1916 -->
+    <div id="c4-part-b" class="clip c4-layer" data-start="23.33" data-duration="29.88" data-track-index="3">
       <div class="stage-cutting-mat"></div>
       <div class="mat-border-frame"></div>
       <div class="mat-ruler-label" style="left:76px;bottom:52px">INFOGRAFIS VEKTOR 01 · RANTAI KAUSAL EKOLOGI (1915–1916)</div>
@@ -184,23 +195,36 @@
   <script>
     (function () {
       const V = window.VoxMuseum;
+      const D = window.DarkArchival;
       const tl = gsap.timeline({ paused: true });
 
-      // Fix minor typo in DOM kicker cleanly? Wait — better fixed directly! (Note: below uses clean Freek Colombijn!)
       const k = document.getElementById("c4-mort-kicker");
       if (k) k.textContent = "DATA FREEK COLOMBIJN · TAHUN 1910";
 
+      // Mode B atmosphere across Part A ONLY
+      tl.fromTo("#c4-vid-ziekenhuis", { opacity: 0.25 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0.0);
+      D.fogDrift(tl, "#c4-fog-a", 0.0, 23.59, { x0: -200, x1: 70, op0: 0.25, op1: 0.34 });
+      D.fogDrift(tl, "#c4-fog-b", 0.0, 23.59, { x0: 50, x1: -180, op0: 0.18, op1: 0.28 });
+      D.mountDustMotes(tl, "c4-dust", 0.0, 23.59, 24, 1910);
+      // Cracked glass creeps in sharply when the plague/mortality reveal arrives!
+      D.glassReveal(tl, "#c4-glass", 0.8, 1.8, 0.36);
+      tl.to("#c4-glass", { opacity: 0.58, duration: 1.0, ease: "power3.out" }, 13.4);
+
       // Part A
-      tl.fromTo("#c4-desk-plane", { rotationZ: -2.2, scale: 1.05 }, { rotationZ: 0, scale: 1.0, duration: 2.2, ease: "power3.out" }, 0.0);
+      tl.fromTo("#c4-desk-plane", { rotationZ: -2.0, scale: 1.05 }, { rotationZ: 0, scale: 1.0, duration: 2.2, ease: "power3.out" }, 0.0);
       V.frameSwing(tl, "#c4-rs-frame", 0.42, -4.5, -1.6);
       V.collagePop(tl, "#c4-aerial-pol", 4.82, { y: 40, rot: 3.4 });
-      V.collagePop(tl, "#c4-mort-panel", 9.65, { y: 36, rot: 0.5 });
+      D.rackFocusIn(tl, "#c4-mort-panel", 9.65, 0.65, 10);
       V.countTo(tl, "#c4-cnt-57", 0, 57, 13.63, 1.35);
       tl.fromTo("#c4-mb1", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power3.out" }, 14.05);
       tl.fromTo("#c4-mb2", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.out" }, 17.3);
-      V.cutSlideOut(tl, "#c4-part-a", 23.01, -220, 0.32);
 
-      // Part B
+      // Sharp cut from Mode B Dark Archival -> Mode A Green Cutting-Mat!
+      V.cutSlideOut(tl, "#c4-part-a", 23.01, -220, 0.32);
+      tl.to("#c4-modeb-fx", { opacity: 0, duration: 0.32, ease: "power2.in" }, 23.01);
+      tl.to("#c4-vid-ziekenhuis", { opacity: 0, duration: 0.32, ease: "power2.in" }, 23.01);
+
+      // Part B (Mode A Green Cutting-Mat)
       tl.fromTo("#c4-part-b", { opacity: 0.25, x: 180 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 23.33);
       V.collagePop(tl, "#c4-n1", 30.41, { y: 28 });
       tl.fromTo("#c4-a1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.24 }, 32.71);
@@ -222,7 +246,6 @@
         { s: 46.97, e: 52.63, html: "Respons 1916: <em>Gemeente</em> membentuk <span class='cap-em'>Reinigingsdienst</span> (dinas kebersihan)." }
       ]);
 
-      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
       /* fade-badge-auto */
       tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch04_wabah_tillema"] = tl;

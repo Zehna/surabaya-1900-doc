@@ -51,9 +51,11 @@ const html = `<!DOCTYPE html>
     <title>${esc(ch.id)} — Surabaya 1900-an</title>
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="components/vox-museum.css" />
+    <link rel="stylesheet" href="components/dark-archival-25d.css" />
     <script>window.__timelines = window.__timelines || {};</script>
     <script src="assets/vendor/gsap.min.js"></script>
     <script src="components/vox-museum.js"></script>
+    <script src="components/dark-archival-25d.js"></script>
     <style>
       ${styleContent}
     </style>

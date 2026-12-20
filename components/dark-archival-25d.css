@@ -1,0 +1,152 @@
+/* ============================================================================
+   Dark Archival 2.5D Parallax Library (Mode B — Native HyperFrames + GSAP)
+   Inspired by @themohitart dark archival cinematography, adapted cleanly to
+   HTML/CSS/GSAP without React/Remotion overhead or lint violations.
+   ============================================================================ */
+
+/* 1. DepthFlowParallaxShot — direct-child <video> layer under #root */
+.da25d-video {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 1;
+  background: #081016;
+}
+
+/* 2. MultiPlaneCameraRig — 3-plane Z-perspective stage */
+.da25d-rig {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.da25d-plane-bg {
+  position: absolute;
+  inset: -40px;
+  transform: translateZ(-180px) scale(1.164);
+  transform-origin: 50% 50%;
+}
+
+.da25d-plane-mid {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(0px);
+  transform-origin: 50% 50%;
+}
+
+.da25d-plane-fg {
+  position: absolute;
+  inset: -30px;
+  transform: translateZ(90px) scale(0.92);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+/* 3. GrittyAtmosphericOverlay — cool archival grade, drifting mist & edge cracks */
+.da25d-fog-layer {
+  position: absolute;
+  top: 0;
+  left: -260px;
+  width: 2440px;
+  height: 1080px;
+  background-repeat: repeat-x;
+  background-size: 1920px 1080px;
+  mix-blend-mode: screen;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.da25d-fog-a {
+  background-image: url("../assets/overlays/fog_sheet_a.png");
+}
+
+.da25d-fog-b {
+  background-image: url("../assets/overlays/fog_sheet_b.png");
+  opacity: 0.20;
+  z-index: 7;
+}
+
+.da25d-cracked-glass {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  mix-blend-mode: screen;
+  opacity: 0.48;
+  pointer-events: none;
+  z-index: 76;
+}
+
+.da25d-scratches {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  mix-blend-mode: screen;
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 77;
+}
+
+.da25d-cold-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(28, 72, 82, 0.08) 0%, rgba(7, 14, 19, 0.56) 86%),
+    linear-gradient(180deg, rgba(12, 26, 34, 0.26) 0%, rgba(8, 16, 22, 0.08) 45%, rgba(6, 12, 16, 0.48) 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.da25d-vignette-deep {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, transparent 48%, rgba(4, 8, 12, 0.72) 100%);
+  pointer-events: none;
+  z-index: 78;
+}
+
+/* Subtle deterministic dust motes layer */
+.da25d-dust-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 8;
+}
+
+.da25d-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 238, 214, 0.92) 0%, rgba(210, 226, 228, 0.35) 55%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* Refined dark archival glass cards / typography accent */
+.da25d-glass-panel {
+  background: rgba(10, 18, 24, 0.74);
+  border: 1px solid rgba(210, 226, 228, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.da25d-mode-pill {
+  position: absolute;
+  right: 68px;
+  bottom: 46px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(220, 232, 234, 0.42);
+  pointer-events: none;
+  z-index: 65;
+}

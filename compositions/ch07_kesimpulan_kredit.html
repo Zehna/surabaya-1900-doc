@@ -1,26 +1,27 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0c141b; }
-    .c7-layer { position: absolute; inset: 0; overflow: hidden; }
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #081016; }
+    .c7-layer { position: absolute; inset: 0; overflow: hidden; z-index: 12; pointer-events: none; }
 
-    /* Part A: Two Conclusions + Compact 1900-1931 Timeline (0 - 31.8s local = 312.5 - 344.3s abs) */
-    #c7-bg {
-      position: absolute; inset: -30px; width: 1980px; height: 1140px;
-      object-fit: cover; opacity: 0.24; filter: grayscale(0.85) contrast(1.08);
-    }
+    /* Direct-child 2.5D Dark Archival Videos */
+    #c7-vid-goebeng { z-index: 1; opacity: 0; }
+    #c7-vid-wonokromo { z-index: 2; opacity: 0; }
+
+    /* Part A: Two Conclusions + Compact 1900-1931 Timeline over calm 2.5D Goebengsluis */
     #c7-head {
       position: absolute; left: 96px; right: 96px; top: 112px;
       text-align: center;
       font-family: "Playfair Display", serif; font-size: 56px; font-weight: 900; color: #f6efe0;
+      text-shadow: 0 8px 28px rgba(0,0,0,0.7);
     }
     #c7-conclusions {
       position: absolute; left: 96px; right: 96px; top: 215px;
       display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
     }
     .con-card {
-      padding: 40px 44px; background: #f5efe1; color: #171412;
+      padding: 40px 44px; background: rgba(245, 239, 225, 0.96); color: #171412;
       border-top: 12px solid #c8302a;
-      box-shadow: 0 30px 64px rgba(0,0,0,0.5);
+      box-shadow: 0 32px 70px rgba(0,0,0,0.62);
     }
     .con-card.c2 { border-top-color: #2a5c6b; }
     .con-card .ck { font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 700; color: #c8302a; letter-spacing: 0.14em; }
@@ -31,9 +32,9 @@
     /* Compact Vector Timeline 03 */
     #c7-tl-bar {
       position: absolute; left: 96px; right: 96px; bottom: 138px;
-      padding: 24px 32px; background: rgba(18, 22, 26, 0.92);
+      padding: 24px 32px; background: rgba(12, 18, 22, 0.92);
       border-top: 4px solid #ffe619;
-      box-shadow: 0 20px 46px rgba(0,0,0,0.48);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.62);
     }
     #c7-tl-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: #ffe619; letter-spacing: 0.14em; margin-bottom: 16px; }
     #c7-tl-line { position: relative; height: 4px; background: rgba(246,239,224,0.3); margin: 0 24px 16px; }
@@ -41,38 +42,48 @@
     #c7-tl-pts { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: #f1e9d6; text-align: center; }
     .tl-pt strong { display: block; color: #ffe619; font-size: 18px; margin-bottom: 4px; }
 
-    /* Part B: Clean Academic Credits End Card (31.6 - 39.5s local) */
+    /* Part B: Clean Academic Credits End Card over 2.5D Wonokromo Pull-Back */
     #c7-part-b { opacity: 0; }
     #c7-credit-wrap {
-      position: absolute; left: 160px; right: 160px; top: 130px; bottom: 120px;
+      position: absolute; left: 160px; right: 160px; top: 120px; bottom: 110px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; color: #f6efe0;
     }
-    #c7-cr-k { font-family: "IBM Plex Mono", monospace; font-size: 17px; letter-spacing: 0.18em; color: #ffe619; font-weight: 700; }
-    #c7-cr-title { font-family: "Playfair Display", serif; font-size: 56px; font-weight: 900; margin-top: 12px; line-height: 1.1; }
+    #c7-cr-k { font-family: "IBM Plex Mono", monospace; font-size: 17px; letter-spacing: 0.18em; color: #ffe619; font-weight: 700; text-shadow: 0 4px 14px rgba(0,0,0,0.85); }
+    #c7-cr-title { font-family: "Playfair Display", serif; font-size: 56px; font-weight: 900; margin-top: 12px; line-height: 1.1; text-shadow: 0 10px 30px rgba(0,0,0,0.82); }
     #c7-cr-author {
       margin-top: 26px; font-family: "Archivo Black", sans-serif; font-size: 36px; color: #ffffff;
+      text-shadow: 0 6px 22px rgba(0,0,0,0.85);
     }
-    #c7-cr-npm {
+    #c7-cr-univ {
       margin-top: 10px; font-family: "IBM Plex Mono", monospace; font-size: 22px;
       color: #e9e0cc; letter-spacing: 0.06em; font-weight: 600;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.85);
     }
     #c7-cr-grid {
-      margin-top: 34px; width: 100%;
+      margin-top: 32px; width: 100%;
       display: grid; grid-template-columns: 1fr 1fr; gap: 26px; text-align: left;
-      padding: 26px 34px; background: rgba(255,255,255,0.06);
-      border-top: 3px solid rgba(255,230,25,0.6);
+      padding: 26px 34px; background: rgba(10, 18, 24, 0.78);
+      border-top: 3px solid rgba(255,230,25,0.72);
+      box-shadow: 0 20px 54px rgba(0,0,0,0.55);
       font-family: "IBM Plex Mono", monospace; font-size: 14px; line-height: 1.55; color: #dfd4be;
     }
     #c7-cr-grid strong { color: #ffe619; }
-    #c7-thanks { margin-top: 30px; font-family: "EB Garamond", serif; font-size: 34px; font-style: italic; color: #f6efe0; }
+    #c7-thanks { margin-top: 28px; font-family: "EB Garamond", serif; font-size: 34px; font-style: italic; color: #f6efe0; text-shadow: 0 6px 20px rgba(0,0,0,0.85); }
   </style>
 
   <div id="root" data-composition-id="ch07_kesimpulan_kredit" data-width="1920" data-height="1080" data-duration="36.97">
+    <!-- Direct-child 2.5D Dark Archival Videos -->
+    <video id="c7-vid-goebeng" class="clip da25d-video" src="assets/25d_clips/ch07_goebeng_drift.mp4" data-start="0" data-duration="29.86" muted playsinline preload="auto" data-track-index="1" data-layout-ignore="true"></video>
+    <video id="c7-vid-wonokromo" class="clip da25d-video" src="assets/25d_clips/ch07_wonokromo_pullback.mp4" data-start="29.58" data-duration="7.39" muted playsinline preload="auto" data-track-index="2" data-layout-ignore="true"></video>
+
+    <div class="da25d-cold-wash" data-layout-ignore="true"></div>
+    <div id="c7-fog-a" class="da25d-fog-layer da25d-fog-a" data-layout-ignore="true"></div>
+    <div id="c7-fog-b" class="da25d-fog-layer da25d-fog-b" data-layout-ignore="true"></div>
+    <div id="c7-dust" class="da25d-dust-layer" data-layout-ignore="true"></div>
+
     <!-- Part A: Kesimpulan 1 & 2 + Timeline -->
-    <div id="c7-part-a" class="clip c7-layer" data-start="0" data-duration="29.86" data-track-index="1">
-      <div class="stage-wall"></div>
-      <img id="c7-bg" src="assets/photos/cropped/kitlv_10937_goebengsluis.jpg" alt="Goebengsluis Soerabaja" />
+    <div id="c7-part-a" class="clip c7-layer" data-start="0" data-duration="29.86" data-track-index="3">
       <div class="spotlight-cone"></div>
 
       <h2 id="c7-head">Dua Kesimpulan Utama</h2>
@@ -109,22 +120,21 @@
       <div class="chapter-badge"><span>PENUTUP</span><span style="opacity:.5">|</span><span>KESIMPULAN</span></div>
     </div>
 
-    <!-- Part B: Credits End Card -->
-    <div id="c7-part-b" class="clip c7-layer" data-start="29.58" data-duration="7.39" data-track-index="2">
-      <div class="stage-wall"></div>
+    <!-- Part B: Credits End Card over 2.5D Wonokromo Pull-Back -->
+    <div id="c7-part-b" class="clip c7-layer" data-start="29.58" data-duration="7.39" data-track-index="4">
       <div class="spotlight-cone"></div>
       <div id="c7-credit-wrap">
         <div id="c7-cr-k">TERIMA KASIH · UAS KEBUDAYAAN &amp; LINGKUNGAN 2026/2027</div>
         <h2 id="c7-cr-title">Jejak Krisis Ekologi Kota Surabaya (1900–1931)</h2>
         <div id="c7-cr-author">Benny Wira Sanjaya</div>
-        <div id="c7-cr-npm">Ilmu Sejarah · Fakultas Ilmu Budaya · Universitas Padjadjaran</div>
+        <div id="c7-cr-univ">Ilmu Sejarah · Fakultas Ilmu Budaya · Universitas Padjadjaran</div>
         <div id="c7-cr-grid">
           <div>
-            <strong>Arsip Visual &amp; Peta Historis:</strong><br/>
+            <strong>Arsip Visual &amp; Peta Historis (Mode A + 2.5D):</strong><br/>
             • Leiden Univ. Libraries KITLV (10921–10960, 1404626, 1407078 · CC BY 4.0)<br/>
             • Wereldmuseum / Tropenmuseum (TMnr 10010450–51, 60005118 dll. · CC BY-SA 3.0)<br/>
             • BnF, Nationaal Archief, &amp; Wikimedia Commons (PD / CC0)<br/>
-            • B-roll Banjir Modjokerto · Pasca-PD II (Wikimedia) · Mikrograf SEM CDC
+            • Depth-Anything-V2-Small (Apache-2.0) · B-roll Banjir Modjokerto (Pasca-PD II)
           </div>
           <div>
             <strong>Rujukan Utama &amp; Kredit Musik/SFX:</strong><br/>
@@ -138,18 +148,27 @@
       </div>
     </div>
 
+    <img id="c7-glass" class="da25d-cracked-glass" src="assets/overlays/cracked_glass_edge.png" alt="" data-layout-ignore="true" />
+    <img class="da25d-scratches" src="assets/overlays/archival_scratches.png" alt="" data-layout-ignore="true" />
     <div id="c7-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
     <div class="grain-overlay" data-layout-ignore="true"></div>
-    <div class="vignette-overlay" data-layout-ignore="true"></div>
+    <div class="da25d-vignette-deep" data-layout-ignore="true"></div>
   </div>
 
   <script>
     (function () {
       const V = window.VoxMuseum;
+      const D = window.DarkArchival;
       const tl = gsap.timeline({ paused: true });
 
-      V.plateDrift(tl, "#c7-bg", 0.0, 29.76, { s0: 1.0, s1: 1.07 });
-      tl.fromTo("#c7-head", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.28);
+      D.fogDrift(tl, "#c7-fog-a", 0.0, 36.97, { x0: -200, x1: 60, op0: 0.22, op1: 0.30 });
+      D.fogDrift(tl, "#c7-fog-b", 0.0, 36.97, { x0: 40, x1: -180, op0: 0.16, op1: 0.26 });
+      D.mountDustMotes(tl, "c7-dust", 0.0, 36.97, 20, 1931);
+      D.glassReveal(tl, "#c7-glass", 0.0, 1.5, 0.22);
+
+      // Part A over 2.5D Goebengsluis
+      tl.fromTo("#c7-vid-goebeng", { opacity: 0.2 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.0);
+      D.rackFocusIn(tl, "#c7-head", 0.28, 0.65, 8);
       V.collagePop(tl, "#c7-c1", 5.8, { y: 40, rot: -0.9 });
       V.hlSweep(tl, "#c7-hl1", 11.79, 0.65);
       V.collagePop(tl, "#c7-c2", 19.28, { y: 40, rot: 0.9 });
@@ -157,18 +176,20 @@
       V.collagePop(tl, "#c7-tl-bar", 1.68, { y: 30 });
       tl.fromTo("#c7-tl-fill", { scaleX: 0 }, { scaleX: 1, duration: 22.0, ease: "none" }, 2.81);
       V.cutSlideOut(tl, "#c7-part-a", 29.3, -180, 0.32);
+      tl.to("#c7-vid-goebeng", { opacity: 0, duration: 0.45, ease: "power2.in" }, 29.35);
 
-      // End card holds smoothly past VO end (35.78s local -> 39.5s)
+      // Part B: 2.5D Wonokromo Pull-Back -> clean fade out
+      tl.fromTo("#c7-vid-wonokromo", { opacity: 0.0 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 29.58);
       tl.fromTo("#c7-part-b", { opacity: 0.1 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 29.58);
       tl.fromTo("#c7-credit-wrap", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 29.76);
       tl.to("#c7-credit-wrap", { opacity: 0, duration: 1.2, ease: "power2.in" }, 35.75);
+      tl.to("#c7-vid-wonokromo", { opacity: 0, duration: 1.0, ease: "power2.in" }, 35.95);
 
       V.mountCaptions(tl, "c7-cap", [
         { s: 0.37, e: 19.09, html: "Pertama: banjir &amp; kolera bukan semata bencana alam — melainkan <span class='cap-em'>tata kelola timpang</span>." },
         { s: 19.47, e: 29.39, html: "Kedua: beton &amp; denda tak cukup tanpa <span class='cap-em'>akses layanan dasar</span> &amp; partisipasi warga." }
       ]);
 
-      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
       /* fade-badge-auto */
       tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch07_kesimpulan_kredit"] = tl;

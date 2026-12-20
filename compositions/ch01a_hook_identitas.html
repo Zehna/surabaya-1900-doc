@@ -6,50 +6,45 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #0c141b;
+      background: #081016;
     }
 
-    /* BEAT 1: TornPaperSplit + DepthOccludedTitle (0.00 - 11.45s) */
-    #c1a-b1 { position: absolute; inset: 0; overflow: hidden; }
-    #c1a-sky-bg {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, #dfd3ba 0%, #cfc0a2 30%, #9b8a70 100%);
-    }
-    #c1a-news-paper {
-      position: absolute; inset: -30px;
-      width: 1980px; height: 1140px; object-fit: cover;
-      opacity: 0.28; mix-blend-mode: multiply;
-    }
-    #c1a-hero-back {
-      position: absolute; left: 0; top: 108px; width: 1920px; height: 972px;
-      object-fit: cover; object-position: center top;
-      filter: sepia(0.26) contrast(1.08) brightness(0.92);
-      opacity: 0.94;
-    }
+    /* MODE B — Dark Archival 2.5D Parallax Beat 1 (0.00 - 13.63s) */
+    #c1a-vid-kalimas { z-index: 1; opacity: 0; }
+    #c1a-vid-station { z-index: 2; opacity: 0; }
+
+    #c1a-b1 { position: absolute; inset: 0; overflow: hidden; z-index: 10; pointer-events: none; }
     #c1a-occluded-title {
-      position: absolute; left: 604px; right: 56px; top: 112px;
+      position: absolute; left: 618px; right: 52px; top: 108px;
       text-align: center;
       font-family: "Playfair Display", serif;
       font-weight: 900;
-      font-size: 152px;
+      font-size: 148px;
       line-height: 0.92;
-      letter-spacing: 0.04em;
-      color: #c8302a;
-      text-shadow: 0 12px 30px rgba(20, 12, 8, 0.22);
+      letter-spacing: 0.05em;
+      color: #f4ead4;
+      text-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.72),
+        0 0 60px rgba(200, 48, 42, 0.28);
       pointer-events: none;
+      z-index: 12;
     }
-    #c1a-hero-fg {
-      position: absolute; left: 0; top: 108px; width: 1920px; height: 972px;
-      object-fit: cover; object-position: center top;
-      filter: sepia(0.22) contrast(1.1) brightness(0.9);
-      pointer-events: none;
+    #c1a-title-sub {
+      position: absolute; left: 618px; right: 52px; top: 262px;
+      text-align: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 18px; font-weight: 700; letter-spacing: 0.26em;
+      color: #ffe619; text-transform: uppercase;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+      z-index: 12;
     }
     #c1a-torn-left {
       position: absolute; left: -30px; top: 0; width: 650px; height: 1100px;
       padding: 170px 64px 80px 98px;
       background: #f2e9d6;
-      box-shadow: 24px 0 60px rgba(0, 0, 0, 0.42);
+      box-shadow: 28px 0 70px rgba(0, 0, 0, 0.62);
       clip-path: polygon(0 0, 92% 0, 88% 12%, 95% 24%, 87% 37%, 93% 49%, 86% 62%, 94% 75%, 88% 88%, 92% 100%, 0 100%);
+      z-index: 16;
     }
     #c1a-torn-left .kicker {
       font-family: "IBM Plex Mono", monospace;
@@ -71,8 +66,8 @@
     #c1a-hand {
       position: absolute; right: 110px; bottom: 130px;
       width: 240px; height: auto;
-      opacity: 0; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45));
-      pointer-events: none;
+      opacity: 0; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.58));
+      pointer-events: none; z-index: 15;
     }
     #c1a-trash-tag {
       position: absolute; right: 130px; bottom: 268px;
@@ -80,25 +75,21 @@
       font-family: "Archivo Black", sans-serif;
       font-size: 30px; letter-spacing: 0.04em;
       padding: 12px 24px;
-      box-shadow: 0 16px 34px rgba(0,0,0,0.42);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.62);
+      z-index: 15;
     }
 
-    /* BEAT 2: MuseumSpotlightFrame Identity Card (11.45 - 25.00s) */
-    #c1a-b2 { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
-    #c1a-b2-bgimg {
-      position: absolute; inset: -30px; width: 1980px; height: 1140px;
-      object-fit: cover; filter: grayscale(0.9) contrast(1.1) brightness(0.28);
-      opacity: 0.42;
-    }
+    /* MODE B — Dark Archival 2.5D Beat 2: Identity Card (13.52 - 29.51s) */
+    #c1a-b2 { position: absolute; inset: 0; overflow: hidden; opacity: 0; z-index: 11; pointer-events: none; }
     #c1a-id-stage {
       position: absolute; left: 160px; right: 160px; top: 145px;
-      display: flex; align-items: center; gap: 76px;
+      display: flex; align-items: center; gap: 76px; z-index: 14;
     }
-    #c1a-id-frame {
-      width: 580px; flex-shrink: 0;
-    }
+    #c1a-id-frame { width: 580px; flex-shrink: 0; }
     #c1a-id-right {
       flex: 1; color: #f6efe0;
+      padding: 36px 42px;
+      border-radius: 4px;
     }
     #c1a-id-kicker {
       display: inline-block;
@@ -111,9 +102,9 @@
     #c1a-id-title {
       margin-top: 22px;
       font-family: "Playfair Display", serif;
-      font-size: 62px; font-weight: 900; line-height: 1.08;
+      font-size: 60px; font-weight: 900; line-height: 1.08;
       color: #f8f2e4;
-      text-shadow: 0 10px 26px rgba(0,0,0,0.5);
+      text-shadow: 0 10px 26px rgba(0,0,0,0.62);
     }
     #c1a-id-rule {
       width: 180px; height: 6px; background: #c8302a;
@@ -131,13 +122,24 @@
   </style>
 
   <div id="root" data-composition-id="ch01a_hook_identitas" data-width="1920" data-height="1080" data-duration="29.51">
-    <!-- BEAT 1: Prolog Jejak Langkah & DepthOccludedTitle -->
-    <div id="c1a-b1" class="clip" data-start="0" data-duration="13.63" data-track-index="1">
-      <div id="c1a-sky-bg"></div>
-      <img id="c1a-news-paper" src="assets/textures/old_paper.jpg" alt="" />
-      <img id="c1a-hero-back" src="assets/photos/cropped/kitlv_1404626_kalimas_kampong.jpg" alt="Kali Mas Kampong Baroe" />
-      <div id="c1a-occluded-title" data-layout-allow-overlap="true" data-layout-allow-occlusion="true">SOERABAJA</div>
-      <img id="c1a-hero-fg" src="assets/photos/cutouts/kalimas_fg.png" alt="Siluet Kali Mas" data-layout-ignore="true" />
+    <!-- Direct-child 2.5D Parallax Video Layers (Depth-Anything-V2) -->
+    <video id="c1a-vid-kalimas" class="clip da25d-video" src="assets/25d_clips/ch01a_kalimas_dolly.mp4" data-start="0" data-duration="13.63" muted playsinline preload="auto" data-track-index="1" data-layout-ignore="true"></video>
+    <video id="c1a-vid-station" class="clip da25d-video" src="assets/25d_clips/ch01a_station_orbit.mp4" data-start="13.52" data-duration="15.99" muted playsinline preload="auto" data-track-index="2" data-layout-ignore="true"></video>
+
+    <!-- Atmospheric Mode B planes -->
+    <div class="da25d-cold-wash" data-layout-ignore="true"></div>
+    <div id="c1a-fog-a" class="da25d-fog-layer da25d-fog-a" data-layout-ignore="true"></div>
+    <div id="c1a-fog-b" class="da25d-fog-layer da25d-fog-b" data-layout-ignore="true"></div>
+    <div id="c1a-dust" class="da25d-dust-layer" data-layout-ignore="true"></div>
+
+    <!-- BEAT 1: Prolog Jejak Langkah + 2.5D Title -->
+    <div id="c1a-b1" class="clip" data-start="0" data-duration="13.63" data-track-index="3">
+      <div class="da25d-rig">
+        <div id="c1a-title-rig" class="da25d-plane-mid">
+          <div id="c1a-occluded-title" data-layout-allow-overlap="true" data-layout-allow-occlusion="true">SOERABAJA</div>
+          <div id="c1a-title-sub">ARSIP KALI MAS · AWAL ABAD KE-20</div>
+        </div>
+      </div>
 
       <div id="c1a-torn-left" data-layout-allow-overflow="true">
         <div class="kicker">PROLOG · AWAL ABAD KE-20</div>
@@ -150,10 +152,8 @@
       <div class="chapter-badge"><span>PROLOG</span><span style="opacity:.5">|</span><span>1900–1931</span></div>
     </div>
 
-    <!-- BEAT 2: MuseumSpotlightFrame Identity Card -->
-    <div id="c1a-b2" class="clip" data-start="13.52" data-duration="15.99" data-track-index="2">
-      <div class="stage-wall"></div>
-      <img id="c1a-b2-bgimg" src="assets/photos/viaduct_pasar_besar_1926.jpg" alt="" />
+    <!-- BEAT 2: MuseumSpotlightFrame Identity Card over 2.5D Station Kotta -->
+    <div id="c1a-b2" class="clip" data-start="13.52" data-duration="15.99" data-track-index="4">
       <div class="spotlight-cone"></div>
 
       <div id="c1a-id-stage">
@@ -168,7 +168,7 @@
           </div>
         </div>
 
-        <div id="c1a-id-right">
+        <div id="c1a-id-right" class="da25d-glass-panel">
           <div id="c1a-id-kicker">UAS Kebudayaan &amp; Lingkungan · 2026/2027</div>
           <h1 id="c1a-id-title">Jejak Krisis Ekologi Kota:<br/><span style="color:#ffe619">Sampah, Banjir &amp; Wabah Kolera</span><br/>Surabaya Awal 1900-an</h1>
           <div id="c1a-id-rule"></div>
@@ -180,37 +180,47 @@
       <div class="chapter-badge"><span>DOKUMENTER SEJARAH</span><span style="opacity:.5">|</span><span>IDENTITAS</span></div>
     </div>
 
+    <img id="c1a-glass" class="da25d-cracked-glass" src="assets/overlays/cracked_glass_edge.png" alt="" data-layout-ignore="true" />
+    <img class="da25d-scratches" src="assets/overlays/archival_scratches.png" alt="" data-layout-ignore="true" />
     <div id="c1a-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
     <div class="grain-overlay" data-layout-ignore="true"></div>
-    <div class="vignette-overlay" data-layout-ignore="true"></div>
+    <div class="da25d-vignette-deep" data-layout-ignore="true"></div>
   </div>
 
   <script>
     (function () {
       const V = window.VoxMuseum;
+      const D = window.DarkArchival;
       const tl = gsap.timeline({ paused: true });
 
-      // Beat 1: Hook (0.00 - 11.45s)
-      V.plateDrift(tl, "#c1a-hero-back", 0.0, 13.57, { s0: 1.0, s1: 1.05, x0: 0, x1: -20 });
-      V.plateDrift(tl, "#c1a-hero-fg", 0.0, 13.57, { s0: 1.0, s1: 1.05, x0: 0, x1: -20 });
-      tl.fromTo("#c1a-occluded-title", { y: 40, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.85, ease: "power4.out" }, 0.41);
-      tl.to("#c1a-occluded-title", { y: -8, scale: 1.02, duration: 10.0, ease: "none" }, 1.53);
+      // Atmospheric Mode B motion (continuous directional current, zero idle wobble)
+      D.fogDrift(tl, "#c1a-fog-a", 0.0, 29.51, { x0: -220, x1: 60, op0: 0.22, op1: 0.30 });
+      D.fogDrift(tl, "#c1a-fog-b", 0.0, 29.51, { x0: 40, x1: -200, op0: 0.16, op1: 0.24 });
+      D.mountDustMotes(tl, "c1a-dust", 0.0, 29.51, 22, 1900);
+      D.glassReveal(tl, "#c1a-glass", 0.0, 1.4, 0.24);
+
+      // Beat 1: Hook over 2.5D Kali Mas Dolly (0.00 - 13.63s)
+      tl.fromTo("#c1a-vid-kalimas", { opacity: 0.15 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 0.0);
+      D.rackFocusIn(tl, "#c1a-occluded-title", 0.41, 0.95, 14);
+      tl.to("#c1a-title-rig", { x: -24, y: -10, scale: 1.045, duration: 12.2, ease: "none" }, 0.9);
+      tl.fromTo("#c1a-title-sub", { opacity: 0, y: 16 }, { opacity: 0.95, y: 0, duration: 0.6, ease: "power3.out" }, 1.15);
       tl.fromTo("#c1a-torn-left", { x: -680 }, { x: 0, duration: 0.62, ease: "power4.out" }, 1.71);
       V.hlSweep(tl, "#c1a-hl1", 10.39, 0.55);
       V.collagePop(tl, "#c1a-trash-tag", 6.85, { y: 36, rot: -2.5 });
       tl.fromTo("#c1a-hand", { opacity: 0, x: 90, rotation: 165 }, { opacity: 0.95, x: 0, rotation: 158, duration: 0.48, ease: V.stepEase("back.out(1.5)", 0.48, 12) }, 7.55);
       V.cutSlideOut(tl, "#c1a-b1", 13.16, -200, 0.32);
+      tl.to("#c1a-vid-kalimas", { opacity: 0, duration: 0.35, ease: "power2.in" }, 13.25);
 
-      // Beat 2: Identity (11.45 - 25.00s)
-      tl.fromTo("#c1a-b2", { opacity: 0.25 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 13.52);
-      V.plateDrift(tl, "#c1a-b2-bgimg", 13.52, 15.99, { s0: 1.02, s1: 1.09, x0: 16, x1: -20 });
+      // Beat 2: Identity over 2.5D Station Kotta Orbit (13.52 - 29.51s)
+      tl.fromTo("#c1a-vid-station", { opacity: 0.0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 13.52);
+      tl.fromTo("#c1a-b2", { opacity: 0.2 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 13.52);
       V.frameSwing(tl, "#c1a-id-frame", 13.69, -5.5, -1.8);
       tl.fromTo("#c1a-id-kicker", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 14.28);
-      tl.fromTo("#c1a-id-title", { opacity: 0, y: 38 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, 14.7);
+      D.rackFocusIn(tl, "#c1a-id-title", 14.7, 0.72, 10);
       V.redBarReveal(tl, "#c1a-id-rule", 15.35, 0.45);
       tl.fromTo("#c1a-id-name", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 15.64);
       tl.fromTo("#c1a-id-univ", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 16.11);
-      // Exit into ch01b
+      // Exit into ch01b (Mode A)
       V.cutSlideOut(tl, "#c1a-id-stage", 29.1, -220, 0.32);
 
       V.mountCaptions(tl, "c1a-cap", [
@@ -220,7 +230,6 @@
         { s: 19.48, e: 29.04, html: "Hubungan tata kelola sampah, banjir, dan <span class='cap-red'>wabah kolera</span> di Surabaya awal 1900-an." }
       ]);
 
-      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
       /* fade-badge-auto */
       tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch01a_hook_identitas"] = tl;
