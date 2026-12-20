@@ -57,9 +57,9 @@
     .sm-card span { position: absolute; left: 10px; bottom: 8px; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; color: #2b2622; }
   </style>
 
-  <div id="root" data-composition-id="ch05_ketabang_aturan" data-width="1920" data-height="1080" data-duration="39.5">
+  <div id="root" data-composition-id="ch05_ketabang_aturan" data-width="1920" data-height="1080" data-duration="37.95">
     <!-- Part A: Ketabang 1917 + Correction Stamp -->
-    <div id="c5-part-a" class="clip c5-layer" data-start="0" data-duration="15.7" data-track-index="1">
+    <div id="c5-part-a" class="clip c5-layer" data-start="0" data-duration="15.08" data-track-index="1">
       <div class="stage-wall"></div>
       <img id="c5-map-bg" src="assets/maps/soerabaja_1929_crop.jpg" alt="Plattegrond van Soerabaja 1929" />
       <div class="spotlight-cone"></div>
@@ -81,9 +81,9 @@
       </div>
 
       <div id="c5-stamp-1100" class="correction-stamp">
-        <div class="st-kicker">★ KOREKSI DATA LAYAR (LITERATUR SEJARAH)</div>
+        <div class="st-kicker">DATA ARSIP · KETABANG 1917</div>
         <div class="st-main">1.100 RUMAH KAMPUNG DIBONGKAR</div>
-        <div class="st-note">Terdampak ±5.500 jiwa · Di audio sempat terucap 1.900 rumah (Ketabang, 1917)</div>
+        <div class="st-note">Terdampak ±5.500 jiwa · Stadsgemeente Soerabaja (1917)</div>
       </div>
 
       <div id="c5-col-1918">1918 · GELOMBANG KOLERA KE-4</div>
@@ -128,7 +128,7 @@
       <div class="chapter-badge"><span>BAB V</span><span style="opacity:.5">|</span><span>1922–1924</span></div>
     </div>
 
-    <video id="c5-flood-vid" class="clip" src="assets/video/banjir_modjokerto_clip.mp4" data-start="15.5" data-duration="24.0" muted playsinline data-track-index="3"></video>
+    <video id="c5-flood-vid" class="clip" src="assets/video/banjir_modjokerto_clip.mp4" data-start="14.89" data-duration="23.06" muted playsinline data-track-index="3"></video>
     <div id="c5-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
     <div class="grain-overlay" data-layout-ignore="true"></div>
     <div class="vignette-overlay" data-layout-ignore="true"></div>
@@ -140,28 +140,28 @@
       const tl = gsap.timeline({ paused: true });
 
       // Part A
-      V.plateDrift(tl, "#c5-map-bg", 0, 15.6, { s0: 1.0, s1: 1.12, y0: 0, y1: 60 });
-      V.frameSwing(tl, "#c5-ket-frame", 0.3, -4.2, -1.2);
-      tl.fromTo("#c5-ket-right", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.8);
-      V.stampSlap(tl, "#c5-stamp-1100", 5.6, -2.5);
-      V.collagePop(tl, "#c5-col-1918", 10.6, { y: 24 });
-      V.cutSlideOut(tl, "#c5-part-a", 15.2, -220, 0.32);
+      V.plateDrift(tl, "#c5-map-bg", 0.0, 14.99, { s0: 1.0, s1: 1.12, y0: 0, y1: 60 });
+      V.frameSwing(tl, "#c5-ket-frame", 0.29, -4.2, -1.2);
+      tl.fromTo("#c5-ket-right", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.77);
+      V.stampSlap(tl, "#c5-stamp-1100", 5.38, -2.5);
+      V.collagePop(tl, "#c5-col-1918", 10.18, { y: 24 });
+      V.cutSlideOut(tl, "#c5-part-a", 14.6, -220, 0.32);
 
       // Part B
-      tl.fromTo("#c5-part-b", { opacity: 0.0, x: 180 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 15.5);
-      tl.fromTo("#c5-flood-vid", { opacity: 0, x: 180 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 15.5);
-      V.collagePop(tl, "#c5-ord22", 16.4, { y: 26 });
-      V.collagePop(tl, "#c5-sm1", 21.0, { y: 24, rot: -1.2 });
-      V.collagePop(tl, "#c5-sm2", 22.8, { y: 24, rot: 1.4 });
-      V.collagePop(tl, "#c5-ord24", 27.6, { y: 32, scale: 1.06 });
-      V.cutSlideOut(tl, "#c5-part-b", 39.18, -220, 0.32);
-      V.cutSlideOut(tl, "#c5-flood-vid", 39.18, -220, 0.32);
+      tl.fromTo("#c5-part-b", { opacity: 0.0, x: 180 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 14.89);
+      tl.fromTo("#c5-flood-vid", { opacity: 0, x: 180 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 14.89);
+      V.collagePop(tl, "#c5-ord22", 15.76, { y: 26 });
+      V.collagePop(tl, "#c5-sm1", 20.18, { y: 24, rot: -1.2 });
+      V.collagePop(tl, "#c5-sm2", 21.91, { y: 24, rot: 1.4 });
+      V.collagePop(tl, "#c5-ord24", 26.52, { y: 32, scale: 1.06 });
+      V.cutSlideOut(tl, "#c5-part-b", 37.64, -220, 0.32);
+      V.cutSlideOut(tl, "#c5-flood-vid", 37.64, -220, 0.32);
 
       V.mountCaptions(tl, "c5-cap", [
-        { s: 0.4, e: 9.8, html: "1917: <span class='cap-red'>1.100 rumah kampung</span> dibongkar di Ketabang (koreksi dari VO 1.900)." },
-        { s: 9.8, e: 15.1, html: "Setahun kemudian, gelombang keempat wabah kolera melanda pada <span class='cap-red'>1918</span>." },
-        { s: 16.0, e: 26.8, html: "<em>Vuilnisverordening</em> 1922 &amp; pintu air banjir <span class='cap-em'>Wonokromo dan Jagir</span>." },
-        { s: 27.2, e: 39.0, html: "<em>Pewarta Soerabaia</em> (9 Jan 1924): selokan <span class='cap-red'>Jalan Peneleh</span> meluap ke rumah warga." }
+        { s: 0.38, e: 9.42, html: "1917: <span class='cap-red'>1.100 rumah kampung</span> dibongkar di Ketabang." },
+        { s: 9.42, e: 14.51, html: "Setahun kemudian, gelombang keempat wabah kolera melanda pada <span class='cap-red'>1918</span>." },
+        { s: 15.37, e: 25.75, html: "<em>Vuilnisverordening</em> 1922 &amp; pintu air banjir <span class='cap-em'>Wonokromo dan Jagir</span>." },
+        { s: 26.13, e: 37.47, html: "<em>Pewarta Soerabaia</em> (9 Jan 1924): selokan <span class='cap-red'>Jalan Peneleh</span> meluap ke rumah warga." }
       ]);
 
       // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)

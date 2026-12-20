@@ -14,11 +14,11 @@ on:
       - "compositions/**"
       - "components/**"
       - "timeline/**"
-      - "scripts/build_doc_audio_v3.py"
-      - "audio/VO_Halus_Surabaya_1900an.mp3"
+      - "scripts/build_doc_audio_v4.py"
+      - "audio/vo_v6_edited.mp3"
+      - "timeline/chapters_v6.json"
       - "audio/bgm/**"
       - "audio/sfx/**"
-      - "audio/master_mix.m4a"
       - ".github/workflows/render-video.yml"
 
 jobs:
@@ -111,9 +111,9 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get update
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg python3-numpy python3-scipy python3-soundfile
 
-      - name: Build phone-audible Vox v3 master audio (-14.5 LUFS, 5-act score + 11 SFX)
+      - name: Build vivid Vox v4 master audio (RNNoise VO v6, -14.2 LUFS, 5-act score + 11 SFX)
         run: |
-          python3 -u scripts/build_doc_audio_v3.py
+          python3 -u scripts/build_doc_audio_v4.py
           ls -lh audio/master_mix.m4a
 
       - name: Concatenate 9 chapters & mux mastered stereo audio (-15.5 LUFS)
@@ -142,8 +142,9 @@ jobs:
           ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
           ffmpeg -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -n 14
           ffmpeg -y -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -vf "fps=1/22,scale=480:-1,tile=4x4" -frames:v 1 QA_contact_sheet_16.jpg
-          ffmpeg -y -ss 17 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch01a_id_nonpm.jpg
-          ffmpeg -y -ss 347 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch07_credits_nonpm.jpg
+          ffmpeg -y -ss 18 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch01a_v6.jpg
+          ffmpeg -y -ss 218 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch05_ketabang_v6.jpg
+          ffmpeg -y -ss 350 -i FINAL_Krisis_Ekologi_Surabaya_1900an.mp4 -frames:v 1 -q:v 3 qa_ch07_credits_v6.jpg
 
       - uses: actions/upload-artifact@v4
         with:
@@ -151,7 +152,8 @@ jobs:
           path: |
             FINAL_Krisis_Ekologi_Surabaya_1900an.mp4
             QA_contact_sheet_16.jpg
-            qa_ch01a_id_nonpm.jpg
-            qa_ch07_credits_nonpm.jpg
+            qa_ch01a_v6.jpg
+            qa_ch05_ketabang_v6.jpg
+            qa_ch07_credits_v6.jpg
             audio/master_mix.m4a
           retention-days: 14

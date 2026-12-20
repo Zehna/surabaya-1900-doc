@@ -5,17 +5,80 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "voDuration": 348.276,
-  "totalDuration": 352.0,
+  "voDuration": 351.41,
+  "totalDuration": 355.01,
   "chapters": [
-    { "id": "ch01a_hook_identitas",     "start": 0.00,   "end": 25.00,  "duration": 25.00, "frames": 750,  "label": "Prolog & Identitas" },
-    { "id": "ch01b_pra1900_ruang",      "start": 25.00,  "end": 69.35,  "duration": 44.35, "frames": 1331, "label": "I · Fondasi Ruang Pra-1900" },
-    { "id": "ch02_krisis_air_1903",     "start": 69.35,  "end": 117.45, "duration": 48.10, "frames": 1443, "label": "II · Wabah 1900–1902 & Air Kasri 1903" },
-    { "id": "ch03_kalimas_gemeente",    "start": 117.45, "end": 145.70, "duration": 28.25, "frames": 848,  "label": "III · Sampah Kali Mas & Gemeente 1906" },
-    { "id": "ch04_wabah_tillema",       "start": 145.70, "end": 196.45, "duration": 50.75, "frames": 1522, "label": "IV · Mortalitas 1910 & Rantai Kausal" },
-    { "id": "ch05_ketabang_aturan",     "start": 196.45, "end": 235.95, "duration": 39.50, "frames": 1185, "label": "V · Ketabang 1917 & Banjir Peneleh 1924" },
-    { "id": "ch06a_kampongverbetering", "start": 235.95, "end": 278.00, "duration": 42.05, "frames": 1261, "label": "VI · Kampongverbetering 1925–1928" },
-    { "id": "ch06b_benturan_budaya",    "start": 278.00, "end": 312.50, "duration": 34.50, "frames": 1035, "label": "VI · 1930–1931 & Benturan Budaya" },
-    { "id": "ch07_kesimpulan_kredit",   "start": 312.50, "end": 352.00, "duration": 39.50, "frames": 1185, "label": "Penutup · Kesimpulan & Kredit Arsip" }
+    {
+      "id": "ch01a_hook_identitas",
+      "start": 0.0,
+      "end": 29.51,
+      "duration": 29.51,
+      "frames": 885,
+      "label": "Prolog & Identitas"
+    },
+    {
+      "id": "ch01b_pra1900_ruang",
+      "start": 29.51,
+      "end": 74.18,
+      "duration": 44.67,
+      "frames": 1340,
+      "label": "I · Fondasi Ruang Pra-1900"
+    },
+    {
+      "id": "ch02_krisis_air_1903",
+      "start": 74.18,
+      "end": 128.55,
+      "duration": 54.37,
+      "frames": 1631,
+      "label": "II · Wabah 1900–1902 & Air Kasri 1903"
+    },
+    {
+      "id": "ch03_kalimas_gemeente",
+      "start": 128.55,
+      "end": 155.2,
+      "duration": 26.65,
+      "frames": 800,
+      "label": "III · Sampah Kali Mas & Gemeente 1906"
+    },
+    {
+      "id": "ch04_wabah_tillema",
+      "start": 155.2,
+      "end": 208.41,
+      "duration": 53.21,
+      "frames": 1596,
+      "label": "IV · Mortalitas 1910 & Rantai Kausal"
+    },
+    {
+      "id": "ch05_ketabang_aturan",
+      "start": 208.41,
+      "end": 246.36,
+      "duration": 37.95,
+      "frames": 1138,
+      "label": "V · Ketabang 1917 & Banjir Peneleh 1924"
+    },
+    {
+      "id": "ch06a_kampongverbetering",
+      "start": 246.36,
+      "end": 286.84,
+      "duration": 40.48,
+      "frames": 1214,
+      "label": "VI · Kampongverbetering 1925–1928"
+    },
+    {
+      "id": "ch06b_benturan_budaya",
+      "start": 286.84,
+      "end": 318.04,
+      "duration": 31.2,
+      "frames": 936,
+      "label": "VI · 1930–1931 & Benturan Budaya"
+    },
+    {
+      "id": "ch07_kesimpulan_kredit",
+      "start": 318.04,
+      "end": 355.01,
+      "duration": 36.97,
+      "frames": 1109,
+      "label": "Penutup · Kesimpulan & Kredit Arsip"
+    }
   ]
 }

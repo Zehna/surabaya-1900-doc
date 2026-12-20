@@ -60,9 +60,9 @@
     }
   </style>
 
-  <div id="root" data-composition-id="ch03_kalimas_gemeente" data-width="1920" data-height="1080" data-duration="28.25">
+  <div id="root" data-composition-id="ch03_kalimas_gemeente" data-width="1920" data-height="1080" data-duration="26.65">
     <!-- Part A: Bintang Soerabaja 1904 -->
-    <div id="c3-part-a" class="clip c3-layer" data-start="0" data-duration="13.55" data-track-index="1">
+    <div id="c3-part-a" class="clip c3-layer" data-start="0" data-duration="12.78" data-track-index="1">
       <img id="c3-bg-kalimas" src="assets/photos/cropped/kitlv_1404626_kalimas_kampong.jpg" alt="Kali Mas" />
       <div id="c3-loupe-ring" class="loupe-ring"></div>
       <div id="c3-loupe-zoom" class="loupe-zoom-strip"></div>
@@ -79,7 +79,7 @@
     </div>
 
     <!-- Part B: 1906 Boom & Gemeente Soerabaja -->
-    <div id="c3-part-b" class="clip c3-layer" data-start="13.35" data-duration="14.9" data-track-index="2">
+    <div id="c3-part-b" class="clip c3-layer" data-start="12.59" data-duration="14.06" data-track-index="2">
       <div class="stage-wall"></div>
       <img id="c3-b2-bg" src="assets/photos/cropped/kitlv_10944_pasar_besar.jpg" alt="Pasar Besar" />
       <div class="spotlight-cone"></div>
@@ -126,26 +126,26 @@
       const tl = gsap.timeline({ paused: true });
 
       // Part A
-      V.plateDrift(tl, "#c3-bg-kalimas", 0, 13.4, { s0: 1.0, s1: 1.09, x0: 0, x1: -26 });
-      V.collagePop(tl, "#c3-torn-quote", 0.35, { y: 40, rot: -1.6 });
-      V.collagePop(tl, "#c3-loupe-ring", 2.2, { scale: 1.3 });
-      V.collagePop(tl, "#c3-loupe-zoom", 2.6, { y: -26, rot: 0.8 });
-      V.hlSweep(tl, "#c3-hl-1", 6.2, 0.55);
-      V.hlSweep(tl, "#c3-hl-2", 9.6, 0.55);
-      V.cutSlideOut(tl, "#c3-part-a", 13.08, -220, 0.32);
+      V.plateDrift(tl, "#c3-bg-kalimas", 0.0, 12.64, { s0: 1.0, s1: 1.09, x0: 0, x1: -26 });
+      V.collagePop(tl, "#c3-torn-quote", 0.33, { y: 40, rot: -1.6 });
+      V.collagePop(tl, "#c3-loupe-ring", 2.08, { scale: 1.3 });
+      V.collagePop(tl, "#c3-loupe-zoom", 2.45, { y: -26, rot: 0.8 });
+      V.hlSweep(tl, "#c3-hl-1", 5.85, 0.55);
+      V.hlSweep(tl, "#c3-hl-2", 9.06, 0.55);
+      V.cutSlideOut(tl, "#c3-part-a", 12.34, -220, 0.32);
 
       // Part B
-      tl.fromTo("#c3-part-b", { opacity: 0.28, x: 180 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 13.35);
-      V.countTo(tl, "#c3-pop-1906", 0, 150188, 14.4, 1.3);
-      tl.fromTo("#c3-ethnic .eth-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.75, stagger: 0.14, ease: "power3.out" }, 16.0);
-      V.stampSlap(tl, "#c3-gemeente-stamp", 19.0, -3.0);
-      V.frameSwing(tl, "#c3-frame-city", 20.0, 4.0, 0.8);
-      V.cutSlideOut(tl, "#c3-part-b", 27.93, -220, 0.32);
+      tl.fromTo("#c3-part-b", { opacity: 0.28, x: 180 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 12.59);
+      V.countTo(tl, "#c3-pop-1906", 0, 150188, 13.58, 1.3);
+      tl.fromTo("#c3-ethnic .eth-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.75, stagger: 0.14, ease: "power3.out" }, 15.09);
+      V.stampSlap(tl, "#c3-gemeente-stamp", 17.92, -3.0);
+      V.frameSwing(tl, "#c3-frame-city", 18.87, 4.0, 0.8);
+      V.cutSlideOut(tl, "#c3-part-b", 26.35, -220, 0.32);
 
       V.mountCaptions(tl, "c3-cap", [
-        { s: 0.4, e: 12.9, html: "<span class='cap-em'>Bintang Soerabaja (27 Jan 1904)</span>: sampah Kali Mas balik masuk saat pasang." },
-        { s: 13.8, e: 20.0, html: "1906: penduduk mencapai <span class='cap-em'>150.188 jiwa</span> — 82,9% warga bumiputra." },
-        { s: 20.0, e: 27.6, html: "1 April 1906: berdirinya <span class='cap-em'>Gemeente Soerabaja</span>, awal tata kelola kota modern." }
+        { s: 0.38, e: 12.17, html: "<span class='cap-em'>Bintang Soerabaja (27 Jan 1904)</span>: sampah Kali Mas balik masuk saat pasang." },
+        { s: 13.02, e: 18.87, html: "1906: penduduk mencapai <span class='cap-em'>150.188 jiwa</span> — 82,9% warga bumiputra." },
+        { s: 18.87, e: 26.04, html: "1 April 1906: berdirinya <span class='cap-em'>Gemeente Soerabaja</span>, awal tata kelola kota modern." }
       ]);
 
       // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)

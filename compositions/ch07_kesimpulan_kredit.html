@@ -68,9 +68,9 @@
     #c7-thanks { margin-top: 30px; font-family: "EB Garamond", serif; font-size: 34px; font-style: italic; color: #f6efe0; }
   </style>
 
-  <div id="root" data-composition-id="ch07_kesimpulan_kredit" data-width="1920" data-height="1080" data-duration="39.5">
+  <div id="root" data-composition-id="ch07_kesimpulan_kredit" data-width="1920" data-height="1080" data-duration="36.97">
     <!-- Part A: Kesimpulan 1 & 2 + Timeline -->
-    <div id="c7-part-a" class="clip c7-layer" data-start="0" data-duration="31.9" data-track-index="1">
+    <div id="c7-part-a" class="clip c7-layer" data-start="0" data-duration="29.86" data-track-index="1">
       <div class="stage-wall"></div>
       <img id="c7-bg" src="assets/photos/cropped/kitlv_10937_goebengsluis.jpg" alt="Goebengsluis Soerabaja" />
       <div class="spotlight-cone"></div>
@@ -110,7 +110,7 @@
     </div>
 
     <!-- Part B: Credits End Card -->
-    <div id="c7-part-b" class="clip c7-layer" data-start="31.6" data-duration="7.9" data-track-index="2">
+    <div id="c7-part-b" class="clip c7-layer" data-start="29.58" data-duration="7.39" data-track-index="2">
       <div class="stage-wall"></div>
       <div class="spotlight-cone"></div>
       <div id="c7-credit-wrap">
@@ -148,24 +148,24 @@
       const V = window.VoxMuseum;
       const tl = gsap.timeline({ paused: true });
 
-      V.plateDrift(tl, "#c7-bg", 0, 31.8, { s0: 1.0, s1: 1.07 });
-      tl.fromTo("#c7-head", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.3);
-      V.collagePop(tl, "#c7-c1", 6.2, { y: 40, rot: -0.9 });
-      V.hlSweep(tl, "#c7-hl1", 12.6, 0.65);
-      V.collagePop(tl, "#c7-c2", 20.6, { y: 40, rot: 0.9 });
-      V.hlSweep(tl, "#c7-hl2", 25.4, 0.65);
-      V.collagePop(tl, "#c7-tl-bar", 1.8, { y: 30 });
-      tl.fromTo("#c7-tl-fill", { scaleX: 0 }, { scaleX: 1, duration: 22.0, ease: "none" }, 3.0);
-      V.cutSlideOut(tl, "#c7-part-a", 31.3, -180, 0.32);
+      V.plateDrift(tl, "#c7-bg", 0.0, 29.76, { s0: 1.0, s1: 1.07 });
+      tl.fromTo("#c7-head", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.28);
+      V.collagePop(tl, "#c7-c1", 5.8, { y: 40, rot: -0.9 });
+      V.hlSweep(tl, "#c7-hl1", 11.79, 0.65);
+      V.collagePop(tl, "#c7-c2", 19.28, { y: 40, rot: 0.9 });
+      V.hlSweep(tl, "#c7-hl2", 23.77, 0.65);
+      V.collagePop(tl, "#c7-tl-bar", 1.68, { y: 30 });
+      tl.fromTo("#c7-tl-fill", { scaleX: 0 }, { scaleX: 1, duration: 22.0, ease: "none" }, 2.81);
+      V.cutSlideOut(tl, "#c7-part-a", 29.3, -180, 0.32);
 
       // End card holds smoothly past VO end (35.78s local -> 39.5s)
-      tl.fromTo("#c7-part-b", { opacity: 0.1 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 31.6);
-      tl.fromTo("#c7-credit-wrap", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 31.8);
-      tl.to("#c7-credit-wrap", { opacity: 0, duration: 1.2, ease: "power2.in" }, 38.2);
+      tl.fromTo("#c7-part-b", { opacity: 0.1 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 29.58);
+      tl.fromTo("#c7-credit-wrap", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 29.76);
+      tl.to("#c7-credit-wrap", { opacity: 0, duration: 1.2, ease: "power2.in" }, 35.75);
 
       V.mountCaptions(tl, "c7-cap", [
-        { s: 0.4, e: 20.4, html: "Pertama: banjir &amp; kolera bukan semata bencana alam — melainkan <span class='cap-em'>tata kelola timpang</span>." },
-        { s: 20.8, e: 31.4, html: "Kedua: beton &amp; denda tak cukup tanpa <span class='cap-em'>akses layanan dasar</span> &amp; partisipasi warga." }
+        { s: 0.37, e: 19.09, html: "Pertama: banjir &amp; kolera bukan semata bencana alam — melainkan <span class='cap-em'>tata kelola timpang</span>." },
+        { s: 19.47, e: 29.39, html: "Kedua: beton &amp; denda tak cukup tanpa <span class='cap-em'>akses layanan dasar</span> &amp; partisipasi warga." }
       ]);
 
       // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
