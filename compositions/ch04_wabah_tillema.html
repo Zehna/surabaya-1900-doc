@@ -133,7 +133,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB IV</span><span style="opacity:.5">|</span><span>KOLERA 1908 &amp; PES 1910</span></div>
-      <div class="source-credit"><strong>Colombijn · KITLV 10947</strong><br/>TMnr 10007859 · CC BY-SA 3.0</div>
     </div>
 
     <!-- Part B: Causal Chain + Tillema + Vibrio cholerae + Reinigingsdienst 1916 -->
@@ -175,7 +174,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB IV</span><span style="opacity:.5">|</span><span>RANTAI KAUSAL &amp; 1916</span></div>
-      <div class="source-credit"><strong>Tillema (1916) &amp; CDC SEM</strong><br/>Public Domain / Free Use</div>
     </div>
 
     <div id="c4-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
@@ -224,6 +222,9 @@
         { s: 44.8, e: 50.2, html: "Respons 1916: <em>Gemeente</em> membentuk <span class='cap-em'>Reinigingsdienst</span> (dinas kebersihan)." }
       ]);
 
+      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
+      /* fade-badge-auto */
+      tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch04_wabah_tillema"] = tl;
     })();
   </script>

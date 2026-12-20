@@ -440,23 +440,7 @@ body {
 }
 
 .source-credit {
-  position: absolute;
-  top: 48px;
-  right: 72px;
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.35;
-  padding: 6px 14px;
-  background: rgba(18, 20, 22, 0.72);
-  color: #e9e0cc;
-  border-right: 4px solid var(--specimen-sky);
-  z-index: 60;
-}
-
-.source-credit strong {
-  color: var(--specimen-sky);
-  font-weight: 700;
+  display: none !important;
 }
 
 /* 10. EditorialCaptionRail */

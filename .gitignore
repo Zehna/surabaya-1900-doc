@@ -3,6 +3,13 @@ out/
 .hyperframes/
 *.tmp*.wav
 audio/master_mix_pre.wav
+audio/master_mix_v2_pre.wav
+audio/bgm/*.ogg
+audio/vo_deepfilternet3.mp3
+audio/VO_Halus_Surabaya_1900an.mp3
+audio/sfx/*.ogg
+audio/sfx/sfx_paper_tear.wav
+audio/sfx/sfx_paper_tear_src.ogv
 assets/archive_contact_sheet.jpg
 assets/cropped_check_sheet.jpg
 assets/kalimas_cutout_check.jpg

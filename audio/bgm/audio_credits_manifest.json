@@ -1,0 +1,58 @@
+[
+  {
+    "path": "audio/bgm/bgm_clean_soul.ogg",
+    "title": "File:Kevin MacLeod - Clean Soul.ogg",
+    "license": "CC BY 3.0",
+    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Kevin_MacLeod\" class=\"extiw\" title=\"w:en:Kevin MacLeod\"><span title=\"Amer",
+    "url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Clean_Soul.ogg",
+    "bytes": 5050090
+  },
+  {
+    "path": "audio/bgm/bgm_sonatina_cminor.ogg",
+    "title": "File:MacLeod, Kevin - Sonatina in C minor.ogg",
+    "license": "CC BY 3.0 us",
+    "artist": "<dl><dd>Kevin MacLeod</dd>\n<dd>1821 S Ridge Rd</dd>\n<dd>Green Bay WI, 54304</dd>\n<dd>USA</dd></dl>",
+    "url": "https://commons.wikimedia.org/wiki/File:MacLeod,_Kevin_-_Sonatina_in_C_minor.ogg",
+    "bytes": 3618352
+  },
+  {
+    "path": "audio/bgm/bgm_horroriffic.ogg",
+    "title": "File:Kevin MacLeod - Horroriffic.ogg",
+    "license": "CC0",
+    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Kevin_MacLeod\" class=\"extiw\" title=\"w:en:Kevin MacLeod\"><span title=\"Amer",
+    "url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Horroriffic.ogg",
+    "bytes": 2759909
+  },
+  {
+    "path": "audio/sfx/sfx_page_turn.ogg",
+    "title": "File:Turning a page.ogg",
+    "license": "Public domain",
+    "artist": "planish",
+    "url": "https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg",
+    "bytes": 49558
+  },
+  {
+    "path": "audio/sfx/sfx_typewriter.ogg",
+    "title": "File:WWS Typewriter.ogg",
+    "license": "CC BY 4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/Commons:Work_With_Sounds\" title=\"Commons:Work With Sounds\">Work With Sounds</a> / ",
+    "url": "https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg",
+    "bytes": 398063
+  },
+  {
+    "path": "audio/sfx/sfx_rain_ambient.ogg",
+    "title": "File:Rain.ogg",
+    "license": "Public domain",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:%E3%82%B8%E3%83%80%E3%83%8D\" title=\"User:ジダネ\">ジダネ</a>",
+    "url": "https://commons.wikimedia.org/wiki/File:Rain.ogg",
+    "bytes": 198913
+  },
+  {
+    "path": "audio/sfx/sfx_paper_tear_src.ogv",
+    "title": "File:Tearing off a sheet of perforated toilet paper.ogv",
+    "license": "CC0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Dcoetzee\" title=\"User:Dcoetzee\">User:Dcoetzee</a>",
+    "url": "https://commons.wikimedia.org/wiki/File:Tearing_off_a_sheet_of_perforated_toilet_paper.ogv",
+    "bytes": 29254363
+  }
+]

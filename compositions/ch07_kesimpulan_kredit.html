@@ -58,11 +58,11 @@
       color: #171412; background: #ffe619; padding: 8px 22px; font-weight: 700;
     }
     #c7-cr-grid {
-      margin-top: 40px; width: 100%;
+      margin-top: 34px; width: 100%;
       display: grid; grid-template-columns: 1fr 1fr; gap: 26px; text-align: left;
-      padding: 28px 36px; background: rgba(255,255,255,0.06);
+      padding: 26px 34px; background: rgba(255,255,255,0.06);
       border-top: 3px solid rgba(255,230,25,0.6);
-      font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.55; color: #dfd4be;
+      font-family: "IBM Plex Mono", monospace; font-size: 14px; line-height: 1.55; color: #dfd4be;
     }
     #c7-cr-grid strong { color: #ffe619; }
     #c7-thanks { margin-top: 30px; font-family: "EB Garamond", serif; font-size: 34px; font-style: italic; color: #f6efe0; }
@@ -120,18 +120,18 @@
         <div id="c7-cr-npm"><span data-var-text="student_npm">NPM: [ISI NPM ASLI]</span> · Ilmu Sejarah, Universitas Padjadjaran</div>
         <div id="c7-cr-grid">
           <div>
-            <strong>Arsip Foto &amp; Peta:</strong><br/>
-            • Leiden University Libraries KITLV (CC BY 4.0)<br/>
-            • Wereldmuseum / Tropenmuseum (CC BY-SA 3.0)<br/>
-            • Nationaal Archief &amp; BnF / Wikimedia Commons (PD / CC0)<br/>
-            • B-roll Banjir Modjokerto · Pasca-PD II (Wikimedia)
+            <strong>Arsip Visual &amp; Peta Historis:</strong><br/>
+            • Leiden Univ. Libraries KITLV (10921–10960, 1404626, 1407078 · CC BY 4.0)<br/>
+            • Wereldmuseum / Tropenmuseum (TMnr 10010450–51, 60005118 dll. · CC BY-SA 3.0)<br/>
+            • BnF, Nationaal Archief, &amp; Wikimedia Commons (PD / CC0)<br/>
+            • B-roll Banjir Modjokerto · Pasca-PD II (Wikimedia) · Mikrograf SEM CDC
           </div>
           <div>
-            <strong>Rujukan Utama &amp; Audio:</strong><br/>
-            • <em>De Locomotief</em>, <em>Bintang Soerabaja</em>, <em>Pewarta Soerabaia</em><br/>
-            • H.F. Tillema (1916), F. Colombijn, von Faber (1936)<br/>
-            • Sarkawi B. Husain dkk. (2023) · Pramoedya A. Toer<br/>
-            • SFX Foley: Freesound (CC0) · Skor: Archival Procedural
+            <strong>Rujukan Utama &amp; Kredit Musik/SFX:</strong><br/>
+            • <em>De Locomotief</em>, <em>Bintang Soerabaja</em>, <em>Pewarta Soerabaia</em> · H.F. Tillema (1916)<br/>
+            • F. Colombijn, G.H. von Faber (1936), S.B. Husain dkk. (2023), Pramoedya A. Toer<br/>
+            • Musik: <em>Gymnopédie No. 1</em>, <em>Clean Soul</em> &amp; <em>Sonatina in C minor</em> — K. MacLeod (CC BY 3.0); <em>Horroriffic</em> (CC0)<br/>
+            • SFX: <em>WWS Typewriter &amp; Projector</em> (CC BY 4.0); <em>Turning a page</em> &amp; <em>Rain</em> (PD); Freesound CC0
           </div>
         </div>
         <div id="c7-thanks">Terima kasih telah menyaksikan video ini.</div>
@@ -168,6 +168,9 @@
         { s: 20.8, e: 31.4, html: "Kedua: beton &amp; denda tak cukup tanpa <span class='cap-em'>akses layanan dasar</span> &amp; partisipasi warga." }
       ]);
 
+      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
+      /* fade-badge-auto */
+      tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch07_kesimpulan_kredit"] = tl;
     })();
   </script>

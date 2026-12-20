@@ -111,7 +111,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB VI</span><span style="opacity:.5">|</span><span>LONJAKAN 1930–1931</span></div>
-      <div class="source-credit"><strong>Volkstelling 1930</strong><br/>TM-60023433 (PD) · TMnr 10007571</div>
     </div>
 
     <!-- Part B: Blue Spotlight Wall & Mandatory Correction Stamp "APARAT" -->
@@ -172,6 +171,9 @@
         { s: 23.0, e: 34.0, html: "Bukan malas — benturan budaya, kebiasaan lama &amp; <span class='cap-red'>ketidakpercayaan terhadap aparat</span>." }
       ]);
 
+      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
+      /* fade-badge-auto */
+      tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch06b_benturan_budaya"] = tl;
     })();
   </script>

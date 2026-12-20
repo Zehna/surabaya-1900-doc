@@ -145,7 +145,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB II</span><span style="opacity:.5">|</span><span>WABAH 1900–1902</span></div>
-      <div class="source-credit"><strong>De Locomotief (1901) &amp; TMnr 60007549</strong><br/>Wereldmuseum · CC BY-SA 3.0</div>
     </div>
 
     <!-- Part B: Mata Air Kasri 1903 & Inequality Infographic -->
@@ -193,7 +192,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB II</span><span style="opacity:.5">|</span><span>MATA AIR KASRI 1903</span></div>
-      <div class="source-credit"><strong>Kritik H. van Kol (1903) &amp; KITLV 1404612</strong><br/>Public Domain</div>
     </div>
 
     <div id="c2-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
@@ -240,6 +238,9 @@
         { s: 34.2, e: 47.5, html: "Kritik H. van Kol: Eropa <span class='cap-em'>150 L</span> · Pribumi kota <span class='cap-em'>50 L</span> · Desa mata air <span class='cap-red'>5 L/hari</span>." }
       ]);
 
+      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
+      /* fade-badge-auto */
+      tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch02_krisis_air_1903"] = tl;
     })();
   </script>

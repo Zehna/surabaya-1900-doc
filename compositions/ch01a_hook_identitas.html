@@ -157,7 +157,6 @@
       <div id="c1a-trash-tag">KOTA PELABUHAN · ±1900</div>
       <img id="c1a-hand" src="assets/textures/hand_engraving.png" alt="" data-layout-ignore="true" />
       <div class="chapter-badge"><span>PROLOG</span><span style="opacity:.5">|</span><span>1900–1931</span></div>
-      <div class="source-credit"><strong>KITLV 1404626</strong><br/>Kali Mas – Kampong Baroe · CC BY 4.0</div>
     </div>
 
     <!-- BEAT 2: MuseumSpotlightFrame Identity Card -->
@@ -189,7 +188,6 @@
       </div>
 
       <div class="chapter-badge"><span>DOKUMENTER SEJARAH</span><span style="opacity:.5">|</span><span>IDENTITAS</span></div>
-      <div class="source-credit"><strong>TMnr 60005118 &amp; 10007571</strong><br/>Wereldmuseum · CC BY-SA 3.0</div>
     </div>
 
     <div id="c1a-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
@@ -233,6 +231,9 @@
         { s: 16.5, e: 24.6, html: "Hubungan tata kelola sampah, banjir, dan <span class='cap-red'>wabah kolera</span> di Surabaya awal 1900-an." }
       ]);
 
+      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
+      /* fade-badge-auto */
+      tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch01a_hook_identitas"] = tl;
     })();
   </script>

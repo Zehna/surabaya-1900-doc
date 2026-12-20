@@ -89,7 +89,6 @@
       <div id="c5-col-1918">1918 · GELOMBANG KOLERA KE-4</div>
 
       <div class="chapter-badge"><span>BAB V</span><span style="opacity:.5">|</span><span>KETABANG 1917</span></div>
-      <div class="source-credit"><strong>Plattegrond 1929 (BnF PD)</strong><br/>KITLV 10960 · CC BY 4.0</div>
     </div>
 
     <!-- Part B: Vuilnisverordening 1922, Wonokromo & Jagir, Peneleh 1924 -->
@@ -127,7 +126,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB V</span><span style="opacity:.5">|</span><span>1922–1924</span></div>
-      <div class="source-credit"><strong>KITLV 10940 (CC BY 4.0)</strong><br/>Bestanddeelnr 11128 (CC0)</div>
     </div>
 
     <video id="c5-flood-vid" class="clip" src="assets/video/banjir_modjokerto_clip.mp4" data-start="15.5" data-duration="24.0" muted playsinline data-track-index="3"></video>
@@ -166,6 +164,9 @@
         { s: 27.2, e: 39.0, html: "<em>Pewarta Soerabaia</em> (9 Jan 1924): selokan <span class='cap-red'>Jalan Peneleh</span> meluap ke rumah warga." }
       ]);
 
+      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
+      /* fade-badge-auto */
+      tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch05_ketabang_aturan"] = tl;
     })();
   </script>

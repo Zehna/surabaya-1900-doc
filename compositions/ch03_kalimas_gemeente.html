@@ -56,7 +56,7 @@
       padding: 28px 34px;
     }
     #c3-frame-city {
-      position: absolute; left: 1090px; top: 432px; width: 650px;
+      position: absolute; left: 1095px; top: 392px; width: 615px;
     }
   </style>
 
@@ -76,7 +76,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB III</span><span style="opacity:.5">|</span><span>SAMPAH KALI MAS</span></div>
-      <div class="source-credit"><strong>Bintang Soerabaja (1904)</strong><br/>KITLV 1404626 · CC BY 4.0</div>
     </div>
 
     <!-- Part B: 1906 Boom & Gemeente Soerabaja -->
@@ -114,7 +113,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB III</span><span style="opacity:.5">|</span><span>GEMEENTE 1906</span></div>
-      <div class="source-credit"><strong>von Faber (1936) &amp; KITLV 10958</strong><br/>CC BY 4.0</div>
     </div>
 
     <div id="c3-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
@@ -150,6 +148,9 @@
         { s: 20.0, e: 27.6, html: "1 April 1906: berdirinya <span class='cap-em'>Gemeente Soerabaja</span>, awal tata kelola kota modern." }
       ]);
 
+      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
+      /* fade-badge-auto */
+      tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch03_kalimas_gemeente"] = tl;
     })();
   </script>

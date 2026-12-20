@@ -91,7 +91,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB VI</span><span style="opacity:.5">|</span><span>KAMPONGVERBETERING</span></div>
-      <div class="source-credit"><strong>TMnr 10010450 &amp; 10010451</strong><br/>Wereldmuseum · CC BY-SA 3.0</div>
     </div>
 
     <!-- Part B: Sarkawi B. Husain (2023), 1926 Coin Meter, 1928 Kemayoran -->
@@ -131,7 +130,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB VI</span><span style="opacity:.5">|</span><span>1926–1928</span></div>
-      <div class="source-credit"><strong>Husain (2023) &amp; Pewarta 1928</strong><br/>TMnr 60043851 &amp; 10014834</div>
     </div>
 
     <div id="c6a-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
@@ -169,6 +167,9 @@
         { s: 33.8, e: 41.5, html: "<em>Pewarta Soerabaia</em> (7 Jan 1928): warga <span class='cap-em'>Kemayoran</span> enggan bayar <span class='cap-red'>1 sen</span> untuk WC umum." }
       ]);
 
+      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
+      /* fade-badge-auto */
+      tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch06a_kampongverbetering"] = tl;
     })();
   </script>

@@ -145,7 +145,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB I</span><span style="opacity:.5">|</span><span>FONDASI RUANG</span></div>
-      <div class="source-credit"><strong>Kaart Soerabaja c. 1880</strong><br/>Top. Bureau Batavia · Public Domain</div>
     </div>
 
     <!-- Part B: Wijkenstelsel Two-Panel Compare -->
@@ -175,7 +174,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB I</span><span style="opacity:.5">|</span><span>WIJKENSTELSEL</span></div>
-      <div class="source-credit"><strong>Leiden KITLV</strong><br/>10921 &amp; 1407078 · CC BY 4.0</div>
     </div>
 
     <!-- Part C: One River, Five Simultaneous Functions -->
@@ -203,7 +201,6 @@
       </div>
 
       <div class="chapter-badge"><span>BAB I</span><span style="opacity:.5">|</span><span>KEBIASAAN SUNGAI</span></div>
-      <div class="source-credit"><strong>TMnr 60041854</strong><br/>Wereldmuseum · CC BY-SA 3.0</div>
     </div>
 
     <div id="c1b-cap" class="caption-rail" data-layout-allow-caption-zone="true"></div>
@@ -255,6 +252,9 @@
         { s: 31.5, e: 43.8, html: "Satu sungai dipakai sekaligus untuk mandi, mencuci, air minum, BAB, dan <span class='cap-red'>buang sampah</span>." }
       ]);
 
+      // Blueprint (2) Hal. 13: chapter badge fades out after 2.6s (clear YouTube/mobile UI)
+      /* fade-badge-auto */
+      tl.to(".chapter-badge", { opacity: 0, y: -8, duration: 0.55, ease: "power2.in" }, 2.6);
       window.__timelines["ch01b_pra1900_ruang"] = tl;
     })();
   </script>
