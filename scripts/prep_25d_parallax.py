@@ -215,7 +215,7 @@ def render_clip(cfg, img_sharp_rgb, img_med_rgb, img_soft_rgb, depth_full):
         "ffmpeg", "-y",
         "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
         "-i", "-",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "17",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "20",
         "-g", "15", "-keyint_min", "15", "-sc_threshold", "0",
         "-pix_fmt", "yuv420p", "-movflags", "+faststart",
         str(out_mp4),
@@ -224,31 +224,31 @@ def render_clip(cfg, img_sharp_rgb, img_med_rgb, img_soft_rgb, depth_full):
     qa_snaps = []
 
     for fi in range(n_frames):
-        p = fi / max(n_frames - 1, 1)
+        p = float(fi) / max(n_frames - 1, 1)
         cam = camera_path(cfg["mode"], p)
-        focus_d = cfg["focus0"] + (cfg["focus1"] - cfg["focus0"]) * ease_in_out_cubic(p)
-        zoom = cam["zoom"]
-        cx = cam["cx"]
-        cy = cam["cy"]
-        k_s = cfg["strength"]
+        focus_d = float(cfg["focus0"] + (cfg["focus1"] - cfg["focus0"]) * ease_in_out_cubic(p))
+        zoom = float(cam["zoom"])
+        cx = float(cam["cx"])
+        cy = float(cam["cy"])
+        k_s = float(cfg["strength"])
 
-        # 6-iteration backward fixed-point parallax ray march
+        # 6-iteration backward fixed-point parallax ray march (strict CV_32FC1!)
         d_est = d_warp
         for _ in range(6):
-            off_d = d_est - focus_d
-            persp = 1.0 + 0.06 * off_d * (zoom - 1.0)
-            ux = (gx - 0.5) / (zoom * persp) + 0.5 + cx * (0.45 + 1.55 * off_d) * (k_s / 0.025)
-            uy = (gy - 0.5) / (zoom * persp) + 0.5 + cy * (0.45 + 1.55 * off_d) * (k_s / 0.025)
-            d_est = cv2.remap(d_warp, ux * (GRID_W - 1), uy * (GRID_H - 1),
+            off_d = np.clip(d_est - focus_d, -0.45, 0.55)
+            persp = np.float32(1.0) + np.float32(0.06 * (zoom - 1.0)) * off_d
+            ux = ((gx - 0.5) / (zoom * persp) + 0.5 + cx * (0.45 + 1.55 * off_d) * (k_s / 0.025)).astype(np.float32)
+            uy = ((gy - 0.5) / (zoom * persp) + 0.5 + cy * (0.45 + 1.55 * off_d) * (k_s / 0.025)).astype(np.float32)
+            d_est = cv2.remap(d_warp, (ux * (GRID_W - 1)).astype(np.float32), (uy * (GRID_H - 1)).astype(np.float32),
                               interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
-        off_d = d_est - focus_d
-        persp = 1.0 + 0.06 * off_d * (zoom - 1.0)
-        ux = (gx - 0.5) / (zoom * persp) + 0.5 + cx * (0.45 + 1.55 * off_d) * (k_s / 0.025)
-        uy = (gy - 0.5) / (zoom * persp) + 0.5 + cy * (0.45 + 1.55 * off_d) * (k_s / 0.025)
+        off_d = np.clip(d_est - focus_d, -0.45, 0.55)
+        persp = np.float32(1.0) + np.float32(0.06 * (zoom - 1.0)) * off_d
+        ux = ((gx - 0.5) / (zoom * persp) + 0.5 + cx * (0.45 + 1.55 * off_d) * (k_s / 0.025)).astype(np.float32)
+        uy = ((gy - 0.5) / (zoom * persp) + 0.5 + cy * (0.45 + 1.55 * off_d) * (k_s / 0.025)).astype(np.float32)
 
-        map_x = cv2.resize(np.clip(ux, 0.0, 1.0) * (W - 1), (W, H), interpolation=cv2.INTER_LINEAR)
-        map_y = cv2.resize(np.clip(uy, 0.0, 1.0) * (H - 1), (W, H), interpolation=cv2.INTER_LINEAR)
+        map_x = cv2.resize((np.clip(ux, 0.0, 1.0) * (W - 1)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32)
+        map_y = cv2.resize((np.clip(uy, 0.0, 1.0) * (H - 1)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32)
 
         # Warp sharp + blurred mips for genuine optical Rack-Focus Bokeh
         f_sharp = cv2.remap(s_bgr, map_x, map_y, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
