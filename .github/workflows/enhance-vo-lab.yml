@@ -1,0 +1,82 @@
+name: AI VO Enhancement Lab (DF3 vs VoiceFixer vs MossFormer2_SE_48K)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [v7-hybrid-25d]
+    paths:
+      - "vo_lab/**"
+      - ".github/workflows/enhance-vo-lab.yml"
+
+jobs:
+  lab-df3:
+    name: Candidate A — adeclip + DeepFilterNet3 (atten_lim=24) + De-Harsh (FULL 351s)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg & DeepFilterNet3
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg libsndfile1
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir deepfilternet numpy scipy soundfile
+      - name: Run full DeepFilterNet3 + STFT De-Harsh + Studio Mastering
+        run: python3 -u vo_lab/run_vo_lab_df3.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo-lab-df3
+          path: out/vo_lab/df3/*.mp3
+          retention-days: 7
+
+  lab-voicefixer:
+    name: Candidate B — adeclip + VoiceFixer (mode=0, declip+denoise samples)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg & VoiceFixer
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg libsndfile1
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir voicefixer numpy scipy soundfile librosa
+      - name: Run VoiceFixer benchmark samples (0-40s & 220-265s)
+        run: python3 -u vo_lab/run_vo_lab_vf.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo-lab-vf
+          path: out/vo_lab/vf/*.mp3
+          retention-days: 7
+
+  lab-mossformer2:
+    name: Candidate C — adeclip + MossFormer2_SE_48K (samples)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg & ClearVoice
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg libsndfile1
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir clearvoice numpy scipy soundfile
+      - name: Run MossFormer2_SE_48K benchmark samples (0-40s & 220-265s)
+        run: python3 -u vo_lab/run_vo_lab_mf2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo-lab-mf2
+          path: out/vo_lab/mf2/*.mp3
+          retention-days: 7
