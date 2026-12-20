@@ -1,0 +1,71 @@
+name: Analyze & Denoise New VO (2026_12_20)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "audio/raw_2026_12_20.mp3"
+      - ".github/workflows/analyze-new-vo.yml"
+  workflow_dispatch:
+
+jobs:
+  transcribe-and-denoise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg & faster-whisper
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
+          python3 -m pip install --no-cache-dir faster-whisper
+
+      - name: Denoise raw VO with RNNoise sh.rnnn + studio condenser polish
+        run: |
+          ffmpeg -y -i audio/raw_2026_12_20.mp3 \
+            -af "highpass=f=76,adeclick,arnndn=m=audio/models/sh.rnnn:mix=0.86,afftdn=nr=8:nf=-42:tn=1,equalizer=f=170:width_type=q:width=1.2:g=2.4,equalizer=f=385:width_type=q:width=1.7:g=-2.6,equalizer=f=1450:width_type=q:width=1.6:g=-1.2,equalizer=f=3100:width_type=q:width=1.1:g=2.2,treble=g=1.8:f=9500,deesser=i=0.42:m=0.5:f=0.55:s=o,acompressor=threshold=-21dB:ratio=2.6:attack=18:release=170:knee=6:makeup=2.2,loudnorm=I=-16.0:TP=-1.5:LRA=6" \
+            -ar 48000 -ac 1 -c:a libmp3lame -b:a 192k vo_raw_denoised.mp3
+          ls -lh vo_raw_denoised.mp3
+          ffmpeg -i vo_raw_denoised.mp3 -af "loudnorm=print_format=json" -f null - 2>&1 | tail -n 12
+
+      - name: Transcribe full raw recording with faster-whisper small (word timestamps)
+        run: |
+          python3 - << 'EOF'
+          import json, time
+          from faster_whisper import WhisperModel
+          t0 = time.time()
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          segs, info = m.transcribe(
+              "vo_raw_denoised.mp3",
+              language="id",
+              word_timestamps=True,
+              vad_filter=True,
+              vad_parameters=dict(min_silence_duration_ms=350)
+          )
+          out_segs, out_words, lines = [], [], []
+          for i, s in enumerate(segs, 1):
+              txt = s.text.strip()
+              out_segs.append({"i": i, "start": round(s.start, 3), "end": round(s.end, 3), "text": txt})
+              lines.append(f"[{i:03d}] {s.start:6.2f} -> {s.end:6.2f} ({s.end-s.start:5.2f}s) | {txt}")
+              for w in (s.words or []):
+                  out_words.append({"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)})
+          json.dump({"duration": round(info.duration, 3), "segments": out_segs, "words": out_words},
+                    open("transcript_2026_12_20.json", "w"), ensure_ascii=False, indent=2)
+          open("transcript_2026_12_20.txt", "w").write("\n".join(lines) + "\n")
+          print(f"DONE in {time.time()-t0:.1f}s: {len(out_segs)} segs, {len(out_words)} words")
+          print("\n".join(lines))
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo-2026-12-20-analysis
+          path: |
+            vo_raw_denoised.mp3
+            transcript_2026_12_20.json
+            transcript_2026_12_20.txt
+          retention-days: 7
